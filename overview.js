@@ -1,6 +1,6 @@
 const overview = {
   ru: {
-    headline: 'Аккредитованная строительная испытательная лаборатория',
+    headline: 'Строительная лаборатория качества',
     intro: 'Испытания строительных материалов и контроль качества строительства с выездом на объекты',
     aboutTitle: 'О компании',
     aboutLabel: 'КЗ САПА ЗЕРТХАНАСЫ',
@@ -17,7 +17,7 @@ const overview = {
     process: ["Приём заявки","Определение перечня испытаний","Согласование сроков и условий","Приём образцов или выезд на объект","Проведение испытаний","Передача результатов"],
   },
   kk: {
-    headline:'Аккредиттелген құрылыс сынақ зертханасы',
+    headline:'Құрылыс сапасын сынау зертханасы',
     intro:'Құрылыс материалдарын сынау және нысанға шығып, құрылыс сапасын бақылау.',
     aboutTitle:'Компания туралы',aboutLabel:'КЗ САПА ЗЕРТХАНАСЫ',
     aboutText: '«КЗ Сапа Зертханасы» ЖШС — Астанадағы құрылыс сынақ зертханасы. Азаматтық, өнеркәсіптік, жол және инфрақұрылым нысандарына арналған материалдарды сынаймыз. Қажет болса, нысанға барып, үлгі аламыз және жергілікті жерде сынақ жүргіземіз.',
@@ -28,7 +28,7 @@ const overview = {
     processTitle: "Ынтымақтастық кезеңдері",process: ["Өтінімді қабылдау","Сынақтар тізбесін анықтау","Мерзімдер мен шарттарды келісу","Үлгілерді қабылдау немесе нысанға шығу","Сынақтарды жүргізу","Нәтижелерді ұсыну"],
   },
   en: {
-    headline:'Accredited construction testing laboratory',
+    headline:'Construction quality testing laboratory',
     intro:'Construction materials testing and on-site construction quality control.',
     aboutTitle:'About the company',aboutLabel:'KZ SAPA ZERTKHANASY',
     aboutText: 'KZ Sapa Zertkhanasy LLP is a construction testing laboratory in Astana. We test materials for building, industrial, road and infrastructure projects. Where needed, we visit sites to collect samples and carry out on-site laboratory tests.',
@@ -39,7 +39,7 @@ const overview = {
     processTitle: "Stages of cooperation",process: ["Inquiry receipt","Definition of test requirements","Agreement on timing and terms","Sample receipt or site visit","Testing","Delivery of results"],
   },
   zh: {
-    headline:'经认可的建筑工程检测实验室',intro:'提供建筑材料检测及施工现场质量控制。',
+    headline:'建筑工程质量检测实验室',intro:'提供建筑材料检测及施工现场质量控制。',
     aboutTitle:'关于公司',aboutLabel:'KZ SAPA ZERTKHANASY',
     aboutText: 'KZ Sapa Zertkhanasy 有限责任公司是位于阿斯塔纳的建筑工程检测实验室。我们为民用建筑、工业、道路及基础设施项目提供材料检测，并可按需赴现场取样和检测。',
     mobileTitle:'移动实验室',mobileText: "移动实验室可赴施工现场取样并开展认可范围内的检测。可在现场完成检测时，无需将样品送往实验室。",
