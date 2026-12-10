@@ -6,7 +6,7 @@ const formCopy = {
 };
 
 const requestForm = document.querySelector('#request-form');
-const requestServices = ['soil', 'concrete', 'asphalt', 'aggregates', 'rebar', 'onsite'];
+const requestServices = ['soil', 'concrete', 'asphalt', 'aggregates', 'onsite'];
 const requestServiceSelect = document.querySelector('#request-service');
 const requestToken = requestForm.elements.namedItem('token');
 let tokenRequest;
