@@ -4,7 +4,8 @@
   --ink: #102033;
   --surface: #f2f4f7;
   --edge: #ced9e5;
-  --gutter: clamp(20px, 5vw, 72px);
+  --content-width: 1480px;
+  --gutter: clamp(20px, 5vw, 80px);
   --section-space: 96px;
   --section-content-gap: 48px;
   --description-content-gap: 40px;
@@ -527,4 +528,124 @@ header::before {
 @media (max-width: 420px) {
   .hero .actions { display: grid; width: 100%; }
   .hero .actions .button { width: 100%; }
+}
+
+/* Wide section grid and test-sample illustration */
+.wrap, .hero-copy, header, .field-section {
+  width: min(var(--content-width), calc(100% - 2 * var(--gutter)));
+}
+.hero { background: #061e3d; }
+.hero-photo > img {
+  animation: none;
+  translate: none;
+  transform: none;
+}
+.hero-photo::after {
+  background: linear-gradient(90deg, #061e3dfa 0%, #083576e0 37%, #08357666 72%, #061e3d38),
+    linear-gradient(0deg, #061e3d6a, transparent 52%);
+}
+.hero-measurement {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.measurement-grid {
+  position: absolute;
+  inset: 0 0 0 40%;
+  background-image: linear-gradient(#b8dbff26 1px, transparent 1px),
+    linear-gradient(90deg, #b8dbff26 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 68% 54%, #000 0%, transparent 71%);
+}
+.measurement-frame {
+  position: absolute;
+  right: max(var(--gutter), calc((100% - var(--content-width)) / 2));
+  bottom: 10%;
+  width: clamp(180px, 24vw, 400px);
+  aspect-ratio: 4 / 3;
+  border: 1px solid #c2e3ff66;
+  clip-path: polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  background: linear-gradient(145deg, #06244977, #08357626);
+}
+.measurement-core {
+  position: absolute;
+  inset: 18% 22%;
+  background: repeating-linear-gradient(0deg, transparent 0 16%, #c9e8ff9e 16% 17%),
+    linear-gradient(90deg, #173b6fce, #8ab2d975 54%, #163a70d2);
+  border: 1px solid #c9e8ffe0;
+  border-radius: 50% / 16%;
+  box-shadow: inset 0 0 24px #061f46a6;
+}
+.measurement-core::before, .measurement-core::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  height: 25%;
+  border: 1px solid #c9e8ffd0;
+  border-radius: 50%;
+}
+.measurement-core::before { top: -1px; background: #153c71be; }
+.measurement-core::after { bottom: -1px; border-top-color: #c9e8ff55; }
+.measurement-axis {
+  position: absolute;
+  inset: 12% 9% 12% auto;
+  width: 12px;
+  border-right: 1px solid #c9e8ff88;
+  background: repeating-linear-gradient(0deg, transparent 0 9px, #c9e8ffb0 9px 10px);
+}
+.measurement-scan {
+  position: absolute;
+  inset: 20% 6% auto;
+  height: 1px;
+  background: #d0f2ff;
+  box-shadow: 0 0 12px 1px #85caff;
+  opacity: .75;
+}
+.mobile-lab-section { background: #071f40; }
+.mobile-lab-section .field-section { background: #103663; color: white; }
+.mobile-lab-section .field-section p { color: #e0e9f6; }
+.mobile-lab-section .field-section .button { background: white; color: var(--blue); }
+.mobile-lab-section .field-section .button:hover { background: #e4efff; }
+@media (min-width: 1024px) {
+  :root {
+    --type-hero: clamp(3.5rem, 5.1vw, 5.375rem);
+    --type-section: clamp(2.75rem, 3.55vw, 4rem);
+    --section-space: clamp(96px, 8vw, 136px);
+  }
+  .hero .hero-copy h1, .hero .hero-copy h1:lang(ru), .hero .hero-copy h1:lang(zh-CN) {
+    max-width: min(100%, clamp(630px, 64vw, 980px));
+    line-height: 1.06;
+  }
+  .hero .lead { max-width: 57ch; font-size: 1.125rem; }
+  .hero-photo::after {
+    background: linear-gradient(90deg, #061e3dfc 0%, #083576ef 36%, #083576bd 57%, #08357640 84%, #061e3d34),
+      linear-gradient(0deg, #061e3d6a, transparent 52%);
+  }
+  .services-section, .contact-section {
+    min-height: calc(100svh - var(--header-height));
+    display: grid;
+    align-items: center;
+  }
+  .services-section .wrap, .contact-section .wrap { margin-block: 0; }
+}
+@media (max-width: 1023px) {
+  .measurement-frame { width: min(32vw, 220px); bottom: 9%; opacity: .75; }
+}
+@media (max-width: 760px) {
+  .hero-photo::after {
+    background: linear-gradient(0deg, #061e3d 0%, #083576f5 42%, #083576cf 72%, #08357625);
+  }
+  .measurement-frame { width: clamp(104px, 28vw, 176px); top: 24px; bottom: auto; }
+  .measurement-grid { inset: 0 0 52% 32%; background-size: 28px 28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .measurement-scan { animation: sample-scan 4.8s var(--motion-ease) both; }
+  @keyframes sample-scan {
+    from { top: 20%; opacity: 0; }
+    18% { opacity: .86; }
+    80% { opacity: .86; }
+    to { top: 82%; opacity: .45; }
+  }
 }
