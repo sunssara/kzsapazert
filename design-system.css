@@ -519,15 +519,3 @@ header::before {
 @media (max-width: 760px) {
   .accreditation .actions { margin-top: 28px; }
 }
-
-.order-details { margin-top: var(--description-content-gap); }
-.order-details dl {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 var(--grid-gap);
-  margin: var(--heading-gap) 0 0;
-}
-.order-details dl > div { border-top: 1px solid var(--edge); padding-block: var(--card-padding); }
-.order-details dt { font-weight: 600; }
-.order-details dd { margin: var(--space-unit) 0 0; color: var(--gray); }
-@media (max-width: 760px) { .order-details dl { grid-template-columns: 1fr; } }
