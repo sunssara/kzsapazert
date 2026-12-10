@@ -97,19 +97,6 @@ document.querySelector('#language').addEventListener('change', updateEnhancement
 
 void prepareRequest().catch(() => {});
 
-const hero = document.querySelector('.hero');
-const motion = matchMedia('(prefers-reduced-motion: no-preference) and (pointer: fine)');
-hero.addEventListener('pointermove', event => {
-  if (!motion.matches) return;
-  const bounds = hero.getBoundingClientRect();
-  hero.style.setProperty('--photo-x', `${(0.5 - (event.clientX - bounds.left) / bounds.width) * 20}px`);
-  hero.style.setProperty('--photo-y', `${(0.5 - (event.clientY - bounds.top) / bounds.height) * 12}px`);
-});
-hero.addEventListener('pointerleave', () => {
-  hero.style.setProperty('--photo-x', '0px');
-  hero.style.setProperty('--photo-y', '0px');
-});
-
 if ('IntersectionObserver' in window) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const observer = new IntersectionObserver(entries => {
