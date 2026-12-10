@@ -20,12 +20,18 @@
 
   for (let layer = 0; layer < 4; layer++) {
     const base = (layer - 1.5) * .46;
+    for (let i = 0; i < 112; i++) {
+      const angle = i / 112 * tau;
+      for (const rim of [-.13, .13]) {
+        points.push([Math.cos(angle) * 1.22, base + rim, Math.sin(angle) * 1.22, layer, 1.7]);
+      }
+    }
     for (let i = 0; i < 285; i++) {
       const angle = i * 2.399963;
       const shell = i < 130;
       const radius = shell ? 1.22 : 1.22 * Math.sqrt((i - 129) / 156);
       const height = shell ? ((i * 17) % 113) / 113 * .25 - .125 : (i % 2 ? .13 : -.13);
-      points.push([Math.cos(angle) * radius, base + height, Math.sin(angle) * radius, layer, i % 11 === 0 ? 1.5 : .88]);
+      points.push([Math.cos(angle) * radius, base + height, Math.sin(angle) * radius, layer, i % 11 === 0 ? 2 : 1.24]);
     }
   }
 
@@ -48,7 +54,7 @@
     const tilt = -.30 + movingY * .2;
     const sin = Math.sin(rotation), cos = Math.cos(rotation);
     const tiltSin = Math.sin(tilt), tiltCos = Math.cos(tilt);
-    const scale = Math.min(width * .31, height * .38);
+    const scale = Math.min(width * .28, height * .34);
     const centerX = width * .51, centerY = height * .50;
     const spread = 1 + .12 * Math.sin(time * tau / 8);
     const sweep = (time % 5) / 5;
@@ -63,7 +69,7 @@
       const py = centerY + (y * tiltCos - rotatedZ * tiltSin) * scale * perspective;
       const front = Math.max(0, Math.min(1, (depth + 1.15) / 2.3));
       const highlight = Math.max(0, 1 - Math.abs((y + 1.1) / 2.2 - sweep) * 9);
-      const alpha = layer < 0 ? .20 + front * .24 : .24 + front * .40 + highlight * .30;
+      const alpha = layer < 0 ? .10 + front * .20 : .38 + front * .43 + highlight * .19;
       const radius = size * perspective * Math.max(.8, Math.min(1.45, width / 540));
       context.fillStyle = 'rgba(' + colors[layer < 0 ? 0 : layer] + ',' + alpha + ')';
       context.fillRect(px - radius / 2, py - radius / 2, radius, radius);
