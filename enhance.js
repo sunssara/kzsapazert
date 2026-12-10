@@ -223,6 +223,22 @@ const galleryLabels = {
   en: ['Accreditation certificate', 'Previous page', 'Next page', 'Close'],
   zh: ['认可证书', '上一页', '下一页', '关闭'],
 };
+const navigationLabels = { ru: 'Основная навигация', kk: 'Негізгі навигация', en: 'Main navigation', zh: '主导航' };
+const openCertificateLabels = { ru: 'Открыть аттестат аккредитации', kk: 'Аккредиттеу аттестатын ашу', en: 'Open accreditation certificate', zh: '打开认可证书' };
+function localizeCertificateControls() {
+  const lang = document.querySelector('#language').value;
+  const [title, previous, next, close] = galleryLabels[lang];
+  siteNav.ariaLabel = navigationLabels[lang];
+  projectClose.ariaLabel = close;
+  certificateCard.ariaLabel = openCertificateLabels[lang];
+  certificateCard.querySelector('img').alt = title + ' KZ.T.01.3171';
+  certificateGallery.querySelector('h3').textContent = title;
+  galleryPrevious.ariaLabel = previous;
+  galleryNext.ariaLabel = next;
+  galleryClose.ariaLabel = close;
+}
+document.querySelector('#language').addEventListener('change', localizeCertificateControls);
+localizeCertificateControls();
 let galleryPage = 1;
 function showCertificatePage(page) {
   galleryPage = Math.max(1, Math.min(2, page));
