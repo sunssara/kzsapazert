@@ -5,15 +5,7 @@
   if (!context) return;
 
   const hero = scene.closest('.hero');
-  const toggle = scene.querySelector('button');
-  const language = document.querySelector('#language');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const labels = {
-    ru: ['Приостановить анимацию', 'Возобновить анимацию'],
-    kk: ['Анимацияны кідірту', 'Анимацияны жалғастыру'],
-    en: ['Pause animation', 'Resume animation'],
-    zh: ['暂停动画', '继续播放动画']
-  };
   const tau = Math.PI * 2;
   const radius = .94;
   const halfHeight = 1.12;
@@ -22,23 +14,46 @@
     const angle = i * tau / segments;
     return [Math.cos(angle), Math.sin(angle)];
   });
-  const grains = Array.from({length: 1400}, (_, i) => {
-    const angle = i * 2.399963;
-    const top = i % 4 === 0;
-    const r = top ? radius * Math.sqrt(((i * 53) % 997) / 997) : radius;
-    return {
-      x: Math.cos(angle) * r,
-      y: top ? -halfHeight : halfHeight * (2 * ((i * 37) % 997) / 997 - 1),
-      z: Math.sin(angle) * r,
-      angle, top,
-      size: i % 13 === 0 ? 2.4 : .8 + (i % 5) * .19
-    };
+  // A seeded surface keeps the same aggregate and pores attached to the core.
+  let seed = 1673;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+
+  const aggregate = Array.from({length: 980}, (_, i) => {
+    const top = i < 300;
+    const angle = random() * tau;
+    const size = i % 5 === 0 ? .022 + random() * .046 : .004 + random() * .015;
+    const radial = top ? Math.sqrt(random()) * (radius - size * 1.45) : radius;
+    const y = top ? -halfHeight : (2 * random() - 1) * (halfHeight - size * 1.45);
+    const pore = i % 7 === 0;
+    const tone = pore ? [31, 40, 50] : [
+      [87, 95, 104], [152, 151, 142], [181, 177, 162], [109, 121, 127]
+    ][i % 4];
+    const vertices = Array.from({length: 5}, (_, j) => {
+      const a = j * tau / 5 + random() * .6;
+      const s = size * (.55 + random() * .8);
+      const u = s * Math.cos(a);
+      const v = s * Math.sin(a);
+      const theta = angle + u / radius;
+      return top
+        ? [Math.cos(angle) * radial + u, y, Math.sin(angle) * radial + v]
+        : [Math.cos(theta) * radius, y + v, Math.sin(theta) * radius];
+    });
+    return {top, angle, tone, opacity: pore ? .74 : .38 + random() * .44, vertices};
   });
+  const scanParticles = Array.from({length: 66}, () => ({
+    angle: random() * tau,
+    radius: radius * (1.06 + random() * .29),
+    offset: (random() - .5) * .52,
+    size: .7 + random() * 1.7
+  }));
 
   let width = 0, height = 0, pixelRatio = 1;
   let elapsed = 0, lastFrame = 0, frame = 0;
   let movingX = 0, movingY = 0, targetX = 0, targetY = 0;
-  let inView = true, paused = false;
+  let inView = true, pointerInside = false, pointerInfluence = 0;
 
   function render() {
     if (!width || !height) return;
@@ -85,27 +100,26 @@
       const next = (i + 1) % segments;
       const normalZ = (ring[i][1] + ring[next][1]) / 2;
       if (normalZ < radius / 5.8) continue;
-      const light = Math.round(15 * normalZ - 13 * ring[i][0]);
+      const light = Math.round(29 * normalZ - 17 * ring[i][0]);
       path([top[i], bottom[i], bottom[next], top[next]], true);
-      context.fillStyle = `rgb(${46 + light},${76 + light},${112 + light})`;
+      context.fillStyle = `rgb(${69 + light},${76 + light},${84 + light})`;
       context.fill();
       context.strokeStyle = context.fillStyle;
       context.stroke();
     }
 
     path(top, true);
-    context.fillStyle = '#6a8cac';
+    context.fillStyle = '#929a9e';
     context.fill();
 
-    for (const grain of grains) {
-      const z = grain.x * sin + grain.z * cos;
-      if (!grain.top && z < radius * radius / 5.8) continue;
-      const [x, y] = project(grain.x * cos - grain.z * sin, grain.y, z);
-      const scan = Math.max(0, 1 - Math.abs(grain.y - scanY) * 6);
-      const grainSize = grain.size * Math.min(1.3, scale / 105);
-      context.fillStyle = scan > .3 ? 'rgba(190,235,255,.8)' :
-        grain.size > 2 ? 'rgba(20,48,78,.65)' : 'rgba(195,219,241,.42)';
-      context.fillRect(x - grainSize / 2, y - grainSize / 2, grainSize, grainSize);
+    for (const grain of aggregate) {
+      const front = Math.sin(grain.angle + yaw);
+      if (!grain.top && front < .18) continue;
+      const light = grain.top ? 15 : Math.round(22 * front - 14 * Math.cos(grain.angle + yaw));
+      path(grain.vertices.map(([x, y, z]) => project(x * cos - z * sin, y, x * sin + z * cos)), true);
+      const [r, g, b] = grain.tone;
+      context.fillStyle = 'rgba(' + [r + light, g + light, b + light, grain.opacity].join(',') + ')';
+      context.fill();
     }
 
     context.strokeStyle = 'rgba(184,222,255,.65)';
@@ -124,6 +138,23 @@
     context.lineWidth = 2;
     context.stroke();
     context.shadowBlur = 0;
+
+    // The moving halo stays separate from the physical surface.
+    for (const particle of scanParticles) {
+      const angle = particle.angle + time * tau / 14;
+      const z = Math.sin(angle) * particle.radius;
+      if (z < .2) continue;
+      const [x, y] = project(Math.cos(angle) * particle.radius, scanY + particle.offset, z);
+      const dx = x - width * (.5 + movingX * .5);
+      const dy = y - height * (.5 + movingY * .5);
+      const reach = scale * .65;
+      const weight = pointerInfluence * Math.max(0, 1 - Math.hypot(dx, dy) / reach);
+      const alpha = (.58 - Math.abs(particle.offset)) * (.5 + .5 * z);
+      context.fillStyle = 'rgba(162,230,255,' + alpha + ')';
+      context.beginPath();
+      context.arc(x + dx * weight * .48, y + dy * weight * .48, particle.size, 0, tau);
+      context.fill();
+    }
 
     const dimension = 1.43;
     context.lineWidth = 1;
@@ -145,22 +176,20 @@
       lastFrame = now;
       movingX += (targetX - movingX) * .09;
       movingY += (targetY - movingY) * .09;
+      pointerInfluence += (Number(pointerInside) - pointerInfluence) * .09;
       render();
     }
     frame = requestAnimationFrame(tick);
   }
 
   function syncMotion() {
-    const active = inView && !document.hidden && !paused && !reduced.matches;
+    const active = inView && !document.hidden && !reduced.matches;
     if (active && !frame) frame = requestAnimationFrame(tick);
     if (!active && frame) {
       cancelAnimationFrame(frame);
       frame = 0;
       lastFrame = 0;
     }
-    toggle.hidden = reduced.matches;
-    toggle.setAttribute('aria-pressed', String(paused));
-    toggle.setAttribute('aria-label', labels[language.value][Number(paused)]);
   }
 
   function resize() {
@@ -174,14 +203,13 @@
   }
 
   hero.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || paused || reduced.matches) return;
-    const bounds = hero.getBoundingClientRect();
-    targetX = 2 * (event.clientX - bounds.left) / bounds.width - 1;
-    targetY = 2 * (event.clientY - bounds.top) / bounds.height - 1;
+    if (event.pointerType !== 'mouse' || reduced.matches) return;
+    pointerInside = true;
+    const bounds = scene.getBoundingClientRect();
+    targetX = Math.max(-1, Math.min(1, 2 * (event.clientX - bounds.left) / bounds.width - 1));
+    targetY = Math.max(-1, Math.min(1, 2 * (event.clientY - bounds.top) / bounds.height - 1));
   }, {passive: true});
-  hero.addEventListener('pointerleave', () => { targetX = targetY = 0; });
-  toggle.addEventListener('click', () => { paused = !paused; syncMotion(); });
-  language.addEventListener('change', syncMotion);
+  hero.addEventListener('pointerleave', () => { pointerInside = false; targetX = targetY = 0; });
   document.addEventListener('visibilitychange', syncMotion);
   reduced.addEventListener('change', syncMotion);
   new ResizeObserver(resize).observe(scene);

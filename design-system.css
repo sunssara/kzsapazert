@@ -559,29 +559,6 @@ header::before {
   background: radial-gradient(ellipse at 50% 50%, #367aca25, transparent 65%);
 }
 .hero-particles canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
-.particle-toggle {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 24px;
-  width: 44px;
-  height: 44px;
-  border: 1px solid #c4ddff66;
-  border-radius: 50%;
-  background: #061b3990;
-  color: #deeeff;
-  cursor: pointer;
-}
-.particle-toggle:not([hidden]) { display: grid; place-items: center; }
-.particle-toggle:hover { background: #19518d; }
-.particle-toggle:focus-visible { outline: 2px solid #c4ddff; outline-offset: 3px; }
-.particle-toggle span { width: 9px; height: 12px; border-inline: 2px solid currentColor; }
-.particle-toggle[aria-pressed="true"] span {
-  width: 0;
-  height: 0;
-  border: 6px solid transparent;
-  border-inline-start: 9px solid currentColor;
-  border-inline-end: 0;
-}
 .mobile-lab-section { background: #071f40; }
 .mobile-lab-section .field-section { background: #103663; color: white; }
 .mobile-lab-section .field-section p { color: #e0e9f6; }
@@ -614,5 +591,80 @@ header::before {
     margin-inline: calc(-1 * var(--gutter));
   }
   .hero .hero-copy { padding-block: 8px 36px; }
-  .particle-toggle { bottom: 5px; }
+}
+
+/* The sticky header occupies the same top band as the hero. */
+body > header {
+  --header-rule: #d8e8ff36;
+  height: var(--header-height);
+  isolation: isolate;
+  background: transparent;
+  border-bottom: 0;
+  color: #fff;
+}
+body > header::before {
+  inset: 0;
+  background: transparent;
+  box-shadow: 0 0 0 100vmax transparent;
+  clip-path: inset(0 -100vmax);
+  border-bottom: 1px solid var(--header-rule);
+  transition: background-color var(--motion-ui), border-color var(--motion-ui), box-shadow var(--motion-ui);
+}
+body > header.is-scrolled {
+  --header-rule: #dce6f2;
+  color: var(--blue);
+}
+body > header.is-scrolled::before {
+  background: #fff;
+  box-shadow: 0 0 0 100vmax #fff;
+}
+body > header:not(.is-scrolled) .brand img { filter: brightness(0) invert(1); }
+body > header :is(#site-nav a, .language-picker, #language) { color: inherit; }
+body > header #site-nav a:hover { text-decoration: underline; text-underline-offset: .4em; }
+body > header:not(.is-scrolled) .language-picker summary:is(:hover, :focus-visible) {
+  background: #ffffff18;
+}
+body > header :is(#site-nav a, .header-cta, .language-picker summary, .menu-toggle):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+body > header .header-cta {
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  transition: color var(--motion-ui), background-color var(--motion-ui), border-color var(--motion-ui);
+}
+body > header .header-cta:hover {
+  color: var(--blue);
+  background: #fff;
+  border-color: #fff;
+}
+body > header.is-scrolled .header-cta:hover {
+  color: #fff;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+#main > .hero {
+  margin-top: calc(-1 * var(--header-height));
+  padding-top: var(--header-height);
+}
+@media (min-width: 1024px) {
+  #main > .hero { min-height: 100svh; }
+}
+@media (max-width: 960px) {
+  :root { --header-height: 72px; }
+  body > header:not(.is-scrolled) .menu-toggle { color: #fff; background: #ffffff1c; }
+  body > header #site-nav {
+    position: absolute;
+    inset: calc(100% + 8px) 0 auto;
+    padding: 8px 16px;
+    background: #fff;
+    color: var(--blue);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius-control);
+    box-shadow: 0 12px 32px #061b3926;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body > header::before, body > header .header-cta { transition: none; }
 }

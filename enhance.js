@@ -314,3 +314,11 @@ languagePicker.addEventListener('keydown', event => {
   languagePicker.open = false;
   languageSummary.focus();
 });
+
+const siteHeader = document.querySelector('body > header');
+function syncHeaderAppearance() {
+  siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+}
+window.addEventListener('scroll', syncHeaderAppearance, {passive: true});
+window.addEventListener('pageshow', syncHeaderAppearance);
+syncHeaderAppearance();
