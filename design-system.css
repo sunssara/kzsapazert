@@ -1161,3 +1161,16 @@ body > footer { padding-top: var(--section-inset); }
 @media (prefers-reduced-motion: no-preference) {
   .section-dots a::before, .section-dots a::after { transition: background-color var(--motion-ui), opacity var(--motion-ui), box-shadow var(--motion-ui); }
 }
+
+#contacts {
+  --type-contact: clamp(1.4375rem, 2vw, 1.875rem);
+  padding-block: clamp(64px, 7vw, 96px);
+}
+#contacts > .wrap {
+  width: min(var(--content-width), calc(100% - 2 * var(--gutter)));
+  max-width: none;
+}
+#contacts .two-col { gap: var(--grid-gap); }
+@media (max-width: 760px) {
+  #contacts { padding-block: 48px; }
+}
