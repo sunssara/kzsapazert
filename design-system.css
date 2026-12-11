@@ -919,3 +919,7 @@ body > header #site-nav a {
   .services-section .service-item { flex: 1 0 auto; }
   .services-section .service-quote { align-self: stretch; width: auto; }
 }
+
+@media (min-width: 761px) {
+  .services-section .service-content > .service-list { align-self: stretch; }
+}
