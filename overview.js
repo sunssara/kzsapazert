@@ -73,7 +73,7 @@ const projectDrawing = index => '<svg viewBox="0 0 80 56" aria-hidden="true" fil
 const serviceCopy = {
   ru: {
     heading: "Испытания строительных материалов",
-    intro: 'Испытываем строительные материалы в лаборатории и на объектах. Доступные испытания уточняем по действующей области аккредитации.',
+    intro: "Проводим испытания строительных материалов в лаборатории и непосредственно на объектах.",
     items: [
       ["Испытания грунтов","Лабораторное исследование проб грунта для оценки пригодности в основаниях зданий и дорог."],
       ["Испытания бетона","Испытания образцов бетона, применяемого в строительных конструкциях."],
@@ -84,7 +84,7 @@ const serviceCopy = {
   },
   kk: {
     heading: "Құрылыс материалдарын сынау",
-    intro: 'Құрылыс материалдарын зертханада және нысанда сынаймыз. Қолжетімді сынақтарды қолданыстағы аккредиттеу саласына сәйкес нақтылаймыз.',
+    intro: "Құрылыс материалдарын зертханада және тікелей нысандарда сынаймыз.",
     items: [
       ["Топырақты сынау","Ғимараттар мен жол негіздерінде қолдануға жарамдылығын бағалау үшін топырақ сынамаларын зерттеу."],
       ["Бетонды сынау","Құрылыс конструкцияларында қолданылатын бетон үлгілерін сынау."],
@@ -95,7 +95,7 @@ const serviceCopy = {
   },
   en: {
     heading: "Construction materials testing",
-    intro: 'We test construction materials in the laboratory and on site. Available tests are confirmed against the current scope of accreditation.',
+    intro: "We test construction materials in the laboratory and directly on site.",
     items: [
       ["Soil testing","Laboratory examination of soil samples for building foundations and road bases."],
       ["Concrete testing","Testing of concrete specimens used in construction structures."],
@@ -106,7 +106,7 @@ const serviceCopy = {
   },
   zh: {
     heading: "建筑材料检测",
-    intro: '我们在实验室和施工现场开展建筑材料检测，具体项目以现行认可范围为准。',
+    intro: "我们在实验室和施工现场开展建筑材料检测。",
     items: [
       ["土壤检测","对建筑基础和道路基层用土样开展实验室检测。"],
       ["混凝土检测","检测建筑结构用混凝土试件。"],
@@ -118,19 +118,13 @@ const serviceCopy = {
 };
 
 
-const serviceGuidance = {
-  ru: ['Укажите вид основания и место отбора проб.','Укажите конструкцию и сведения об образцах.','Укажите участок дороги, слой покрытия и сведения о пробах.','Укажите материал, фракцию и назначение.','Укажите адрес объекта, условия доступа и желаемые сроки выезда.'],
-  kk: ['Негіздің түрін және сынама алынған жерді көрсетіңіз.','Конструкцияны және үлгілер туралы мәліметті көрсетіңіз.','Жол учаскесін, жабын қабатын және сынамалар туралы мәліметті көрсетіңіз.','Материалды, фракциясын және қолданылу мақсатын көрсетіңіз.','Нысан мекенжайын, кіру шарттарын және бару мерзімін көрсетіңіз.'],
-  en: ['Specify the type of foundation or road base and the sampling location.','Identify the structure and provide details of the specimens.','Identify the road section and pavement layer, and describe the samples.','Specify the material, particle size fraction and intended use.','Provide the site address, access conditions and preferred visit dates.'],
-  zh: ['请注明基础类型和取样位置。','请注明构筑物类型并提供试件信息。','请注明道路路段、路面层及样品信息。','请注明材料、粒径级配及用途。','请提供项目地址、进场条件及期望的到场日期。']
-};
 function renderServices(language) {
   const copy = serviceCopy[language];
   document.querySelector('[data-t="serviceTitle"]').textContent = copy.heading;
   document.querySelector('[data-t="serviceIntro"]').textContent = copy.intro;
   document.querySelector('#service-list').innerHTML = copy.items.map(([title, description], index) =>
     '<article class="service-item"><span class="service-index" aria-hidden="true">0' + (index + 1) +
-    '</span><div><h3>' + title + '</h3><p>' + description + ' ' + serviceGuidance[language][index] +
+    '</span><div><h3>' + title + '</h3><p>' + description +
     '</p></div></article>'
   ).join('');
 }

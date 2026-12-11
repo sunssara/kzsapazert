@@ -901,4 +901,13 @@ body > header #site-nav a {
 
 @media (min-width: 761px) {
   .services-section .service-image { align-self: stretch; }
+  .services-section .service-content {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+  .services-section .service-quote {
+    margin-top: auto;
+  }
+  .services-section .service-list { margin-bottom: var(--heading-gap); }
 }
