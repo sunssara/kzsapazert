@@ -1109,7 +1109,7 @@ main > section#mobile-lab.site-workflow {
   padding-block: calc(var(--section-transition) / 2) calc(var(--section-inset) / 2);
 }
 @media (min-width: 1024px) {
-  main > section#mobile-lab.site-workflow { padding-top: calc(112px - var(--subsection-gap)); }
+  main > section#mobile-lab.site-workflow { padding-top: calc(120px - var(--subsection-gap)); }
 }
 main > section#accreditation.accreditation {
   padding-block: calc(var(--section-transition) + clamp(12px, 2vw, 24px)) var(--section-roomy);

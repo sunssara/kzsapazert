@@ -17,14 +17,81 @@ const requestServices = ['soil', 'concrete', 'asphalt', 'aggregates', 'onsite'];
 const requestServiceSelect = document.querySelector('#request-service');
 const requestToken = requestForm.elements.namedItem('token');
 let tokenRequest;
+let analytics;
+const sourceFields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+
+function readInquirySource() {
+  const url = new URL(location.href);
+  const source = { landing_path: url.pathname };
+  for (const key of sourceFields) {
+    const value = url.searchParams.get(key);
+    if (value && /^[\p{L}\p{N} ._-]{1,80}$/u.test(value)) source[key] = value;
+  }
+  if (document.referrer) {
+    const referrer = new URL(document.referrer);
+    if (referrer.origin !== url.origin) {
+      source.channel = /(^|\.)google\.(?:com|kz|ru|co\.uk)$/.test(referrer.hostname) ? 'google' :
+        /(^|\.)yandex\.(?:kz|ru|com)$/.test(referrer.hostname) ? 'yandex' : 'referral';
+    }
+  }
+  try {
+    if (!source.channel && !Object.keys(source).some(key => key.startsWith('utm_'))) {
+      const saved = sessionStorage.getItem('sapa-inquiry-source');
+      if (saved) return JSON.parse(saved);
+    }
+    source.channel ??= 'direct';
+    sessionStorage.setItem('sapa-inquiry-source', JSON.stringify(source));
+  } catch {}
+  source.channel ??= 'direct';
+  return source;
+}
+
+const inquirySource = readInquirySource();
+
+function loadAnalyticsScript(url) {
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = url;
+  document.head.append(script);
+}
+
+function configureAnalytics(settings) {
+  if (analytics || !settings || (!settings.ga4 && !settings.metrika)) return;
+  analytics = settings;
+  const page = document.querySelector('link[rel="canonical"]').href;
+  if (settings.ga4) {
+    window.dataLayer ??= [];
+    window.gtag ??= function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', settings.ga4, {
+      send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: page, page_referrer: '',
+    });
+    window.gtag('event', 'page_view', { page_location: page, page_referrer: '' });
+    loadAnalyticsScript('https://www.googletagmanager.com/gtag/js?id=' + settings.ga4);
+  }
+  if (settings.metrika) {
+    window.ym ??= function () { (window.ym.a ??= []).push(arguments); };
+    window.ym.l ??= Date.now();
+    window.ym(Number(settings.metrika), 'init', {defer: true, webvisor: false, trackLinks: false});
+    window.ym(Number(settings.metrika), 'hit', page, {referer: ''});
+    loadAnalyticsScript('https://mc.yandex.ru/metrika/tag.js');
+  }
+}
+
+function recordInquiryConversion() {
+  if (analytics?.ga4) window.gtag('event', 'generate_lead');
+  if (analytics?.metrika) window.ym(Number(analytics.metrika), 'reachGoal', 'lead_submitted');
+}
 
 function prepareRequest() {
   tokenRequest ??= fetch('/request.php', {cache: 'no-store'})
     .then(async response => {
       if (!response.ok) throw new Error('Form token unavailable');
-      const {token} = await response.json();
+      const {token, analytics: settings} = await response.json();
       if (typeof token !== 'string' || !token) throw new Error('Missing form token');
       requestToken.value = token;
+      configureAnalytics(settings);
     })
     .finally(() => { tokenRequest = undefined; });
   return tokenRequest;
@@ -111,7 +178,11 @@ requestForm.addEventListener('submit', async event => {
   status.textContent = '';
   try {
     if (!requestToken.value) await prepareRequest();
-    const response = await fetch('/request.php', {method: 'POST', body: new FormData(requestForm)});
+    const submission = new FormData(requestForm);
+    for (const key of ['landing_path', 'channel', ...sourceFields]) {
+      if (typeof inquirySource?.[key] === 'string') submission.set(key, inquirySource[key]);
+    }
+    const response = await fetch('/request.php', {method: 'POST', body: submission});
     const result = await response.json();
     if (!response.ok || !result.ok) {
       if (result.error === 'token') requestToken.value = '';
@@ -124,6 +195,7 @@ requestForm.addEventListener('submit', async event => {
     dialog.querySelector('button').textContent = close;
     if (dialog.showModal) dialog.showModal();
     else status.textContent = success;
+    try { recordInquiryConversion(); } catch {}
     void prepareRequest().catch(() => {});
   } catch {
     status.textContent = error;
