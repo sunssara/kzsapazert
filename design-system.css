@@ -343,9 +343,9 @@ main .eyebrow { margin-bottom: 12px; }
   .field-section > div { padding: var(--card-padding); }
 }
 .service-image p { padding: var(--card-padding); }
-.accreditation { align-items: center; }
+.accreditation { align-items: center; min-height: 0; }
 .accreditation > .certificate {
-  width: min(100%, 520px);
+  width: min(100%, 480px);
   max-width: none;
   justify-self: center;
   margin: 0;
@@ -353,7 +353,14 @@ main .eyebrow { margin-bottom: 12px; }
   padding: clamp(12px, 1.2vw, 16px);
   box-shadow: 0 16px 44px #0835761f;
 }
-@media (min-width: 761px) {
+.accreditation > .certificate > img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transform: none;
+}
+@media (min-width: 1024px) {
+  .accreditation { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
   .accreditation > .certificate { justify-self: end; }
 }
 .accreditation .certificate [data-t="certificateCaption"] {
@@ -380,7 +387,6 @@ footer { padding-block: clamp(24px, 3vw, 40px); }
 @media (min-width: 761px) and (max-width: 1023px) {
   :root { --section-space: 80px; --grid-gap: 26px; --type-hero: 2.75rem; --type-section: 2.25rem; --type-card: 1.25rem; --type-body: 1rem; }
   .hero .hero-copy h1, .hero .hero-copy h1:lang(ru), .hero .hero-copy h1:lang(zh-CN) { max-width: min(100%, 560px); }
-  .accreditation { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); }
 }
 @media (max-width: 760px) {
   :root {
@@ -981,7 +987,6 @@ body > header #site-nav a {
     min-height: 0;
     aspect-ratio: auto;
   }
-  .accreditation > .certificate { justify-self: center; }
   .work-process .process-grid {
     --node: 42px;
     --row-gap: 10px;
