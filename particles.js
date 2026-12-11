@@ -6,6 +6,7 @@
 
   const hero = scene.closest('.hero');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const compactScene = matchMedia('(max-width: 1023px), (pointer: coarse)');
   const tau = Math.PI * 2;
   const radius = .94;
   const halfHeight = 1.12;
@@ -112,7 +113,9 @@
     context.fillStyle = '#929a9e';
     context.fill();
 
-    for (const grain of aggregate) {
+    const stride = compactScene.matches ? 2 : 1;
+    for (let i = 0; i < aggregate.length; i += stride) {
+      const grain = aggregate[i];
       const front = Math.sin(grain.angle + yaw);
       if (!grain.top && front < .18) continue;
       const light = grain.top ? 15 : Math.round(22 * front - 14 * Math.cos(grain.angle + yaw));
@@ -171,7 +174,7 @@
   }
 
   function tick(now) {
-    if (!lastFrame || now - lastFrame >= 31) {
+    if (!lastFrame || now - lastFrame >= (compactScene.matches ? 40 : 31)) {
       elapsed += lastFrame ? Math.min(now - lastFrame, 64) : 0;
       lastFrame = now;
       movingX += (targetX - movingX) * .09;
@@ -195,7 +198,7 @@
   function resize() {
     width = scene.clientWidth;
     height = scene.clientHeight;
-    pixelRatio = Math.min(devicePixelRatio || 1, 1.65);
+    pixelRatio = Math.min(devicePixelRatio || 1, compactScene.matches ? 1.25 : 1.65);
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
@@ -203,7 +206,7 @@
   }
 
   hero.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || reduced.matches) return;
+    if (event.pointerType !== 'mouse' || compactScene.matches || reduced.matches) return;
     pointerInside = true;
     const bounds = scene.getBoundingClientRect();
     targetX = Math.max(-1, Math.min(1, 2 * (event.clientX - bounds.left) / bounds.width - 1));
@@ -211,7 +214,20 @@
   }, {passive: true});
   hero.addEventListener('pointerleave', () => { pointerInside = false; targetX = targetY = 0; });
   document.addEventListener('visibilitychange', syncMotion);
-  reduced.addEventListener('change', syncMotion);
+  reduced.addEventListener('change', () => {
+    syncMotion();
+    if (reduced.matches) {
+      elapsed = 0;
+      movingX = movingY = targetX = targetY = pointerInfluence = 0;
+      pointerInside = false;
+      render();
+    }
+  });
+  compactScene.addEventListener('change', () => {
+    pointerInside = false;
+    movingX = movingY = targetX = targetY = pointerInfluence = 0;
+    resize();
+  });
   new ResizeObserver(resize).observe(scene);
   new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; syncMotion(); }).observe(hero);
   resize();

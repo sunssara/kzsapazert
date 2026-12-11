@@ -924,3 +924,120 @@ body > header #site-nav a {
 .services-section .service-list > .service-item:last-child { border-bottom: 0; }
 
 .contact-section .contact-quote-text { margin: var(--space-unit) 0 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal,
+  .scroll-reveal:is(.object-grid, .benefit-grid) > article {
+    opacity: .55;
+    translate: 0 8px;
+    transition: opacity var(--motion-in) var(--motion-ease), translate var(--motion-in) var(--motion-ease);
+  }
+  .scroll-reveal:is(.is-in-view, :focus-within, :target),
+  .scroll-reveal:is(.is-in-view, :focus-within) > article {
+    opacity: 1;
+    translate: none;
+    transition-delay: calc(var(--reveal-order, 0) * 55ms);
+  }
+  .scroll-reveal:is(.object-grid, .benefit-grid) > article:nth-child(2n) { --reveal-order: 1; }
+  .scroll-reveal:is(.object-grid, .benefit-grid) > article:nth-child(3n) { --reveal-order: 2; }
+  .work-process .process-start .process-track::before,
+  .work-process .process-start .process-marker {
+    animation-duration: 480ms;
+    animation-iteration-count: 1;
+    animation-timing-function: var(--motion-ease);
+  }
+  .work-process .process-grid .process-label {
+    transition: opacity var(--motion-in) var(--motion-ease);
+    opacity: .72;
+  }
+  .work-process .process-start .process-label {
+    transition-delay: calc(var(--step) * var(--step-duration));
+    opacity: 1;
+  }
+  .button, #site-nav a, .contact-details .contact-group a, .accreditation .download {
+    transition: background-color var(--motion-ui) var(--motion-ease),
+      border-color var(--motion-ui) var(--motion-ease), color var(--motion-ui) var(--motion-ease),
+      filter var(--motion-ui) var(--motion-ease), text-underline-offset var(--motion-ui) var(--motion-ease);
+  }
+  #site-nav a:hover, .contact-details a:hover { text-underline-offset: .25em; }
+}
+.work-process .process-grid { --step-duration: 360ms; }
+
+@media (max-width: 1023px) {
+  .intro-section .two-col, .services-section .service-layout,
+  .site-workflow > .field-section, .accreditation, .contact-section .two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .services-section .service-image {
+    height: auto;
+    width: min(100%, 460px);
+    aspect-ratio: 3 / 4;
+    align-self: start;
+  }
+  .site-workflow > .field-section > img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .accreditation > .certificate { justify-self: center; }
+  .work-process .process-grid {
+    --node: 42px;
+    --row-gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    margin-inline: 0;
+    width: min(100%, 520px);
+  }
+  .work-process .process-grid li:nth-child(n) {
+    grid-area: auto;
+    display: grid;
+    grid-template-columns: var(--node) minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    padding: 0;
+  }
+  .work-process .process-grid li:nth-child(n) .process-label { margin: 0; max-width: none; text-align: left; }
+  .work-process .process-grid li:nth-child(n) .process-number { left: calc(var(--node) - 15px); }
+  .work-process .process-grid li:nth-child(n) .process-track {
+    inset: 50% auto auto calc(var(--node) / 2);
+    width: 1px;
+    height: calc(100% + var(--row-gap));
+    border: 0;
+    border-radius: 0;
+    background: var(--track);
+  }
+  .work-process .process-grid li:nth-child(n) .process-track::before {
+    inset: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--blue);
+    transform: scaleY(0);
+    transform-origin: top;
+    clip-path: none;
+  }
+  .work-process .process-start li:nth-child(n) .process-track::before { animation-name: process-vertical; }
+}
+@media (max-width: 380px) {
+  .hero .hero-copy h1, .hero .hero-copy h1:lang(ru), .hero .hero-copy h1:lang(zh-CN) {
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body *, body *::before, body *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-process .process-start li:nth-child(n) .process-track::before { animation-name: workflow-line-x; }
+  .work-process .process-start li:nth-child(n) .process-marker { animation-name: workflow-node; }
+  @keyframes workflow-line-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes workflow-line-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes workflow-node { 50% { background-color: var(--blue); color: white; } }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .work-process .process-start li:nth-child(n) .process-track::before { animation-name: workflow-line-y; }
+}

@@ -72,7 +72,7 @@ const projectDrawing = index => '<svg viewBox="0 0 80 56" aria-hidden="true" fil
 
 const serviceCopy = {
   ru: {
-    heading: "Испытания строительных материалов",
+    heading: ["Испытания ", "строительных материалов"],
     intro: "Проводим испытания строительных материалов в лаборатории и непосредственно на объектах.",
     items: [
       ["Испытания грунтов","Лабораторное исследование проб грунта для оценки пригодности в основаниях зданий и дорог."],
@@ -83,7 +83,7 @@ const serviceCopy = {
     ]
   },
   kk: {
-    heading: "Құрылыс материалдарын сынау",
+    heading: ["", "Құрылыс материалдарын", " сынау"],
     intro: "Құрылыс материалдарын зертханада және тікелей нысандарда сынаймыз.",
     items: [
       ["Топырақты сынау","Ғимараттар мен жол негіздерінде қолдануға жарамдылығын бағалау үшін топырақ сынамаларын зерттеу."],
@@ -94,7 +94,7 @@ const serviceCopy = {
     ]
   },
   en: {
-    heading: "Construction materials testing",
+    heading: ["", "Construction materials", " testing"],
     intro: "We test construction materials in the laboratory and directly on site.",
     items: [
       ["Soil testing","Laboratory examination of soil samples for building foundations and road bases."],
@@ -105,7 +105,7 @@ const serviceCopy = {
     ]
   },
   zh: {
-    heading: "建筑材料检测",
+    heading: ["", "建筑材料", "检测"],
     intro: "我们在实验室和施工现场开展建筑材料检测。",
     items: [
       ["土壤检测","对建筑基础和道路基层用土样开展实验室检测。"],
@@ -120,7 +120,11 @@ const serviceCopy = {
 
 function renderServices(language) {
   const copy = serviceCopy[language];
-  document.querySelector('[data-t="serviceTitle"]').textContent = copy.heading;
+  const [prefix, emphasis, suffix = ''] = copy.heading;
+  const accent = document.createElement('span');
+  accent.className = 'stage-accent';
+  accent.textContent = emphasis;
+  document.querySelector('[data-t="serviceTitle"]').replaceChildren(prefix, accent, suffix);
   document.querySelector('[data-t="serviceIntro"]').textContent = copy.intro;
   document.querySelector('#service-list').innerHTML = copy.items.map(([title, description], index) =>
     '<article class="service-item"><span class="service-index" aria-hidden="true">0' + (index + 1) +
@@ -146,16 +150,6 @@ const timeline = document.querySelector('.process-grid');
 if ('IntersectionObserver' in window) {
   const timelineObserver = new IntersectionObserver(([entry]) => {
     timeline.classList.toggle('process-start', entry.isIntersecting);
-  }, {threshold: 0.15});
+  }, {threshold: 0.12});
   timelineObserver.observe(timeline);
-}
-
-const projects = document.querySelector('.object-grid');
-if ('IntersectionObserver' in window) {
-  const projectObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    projects.classList.add('objects-revealed');
-    projectObserver.disconnect();
-  }, {threshold: .12});
-  projectObserver.observe(projects);
 }

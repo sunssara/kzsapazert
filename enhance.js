@@ -65,6 +65,36 @@ function updateEnhancements() {
   }
 }
 
+const validationCopy = {
+  ru: ['Укажите имя.', 'Укажите номер телефона.', 'Проверьте формат номера телефона.', 'Введите корректный адрес электронной почты.'],
+  kk: ['Аты-жөніңізді көрсетіңіз.', 'Телефон нөмірін көрсетіңіз.', 'Телефон нөмірінің пішімін тексеріңіз.', 'Электрондық пошта мекенжайын дұрыс енгізіңіз.'],
+  en: ['Enter your name.', 'Enter your phone number.', 'Check the phone number format.', 'Enter a valid email address.'],
+  zh: ['请输入姓名。', '请输入电话号码。', '请检查电话号码格式。', '请输入有效的电子邮箱地址。']
+};
+const formLanguage = document.querySelector('#language');
+function validationMessage(field) {
+  const [name, phone, phoneFormat, email] = validationCopy[formLanguage.value];
+  if (field.name === 'name' && !field.value.trim()) return name;
+  if (field.name === 'phone') {
+    const value = field.value.trim();
+    if (!value) return phone;
+    if (!/^\+?[0-9() .-]{5,50}$/.test(value) || value.replace(/\D/g, '').length < 5) return phoneFormat;
+  }
+  if (field.name === 'email' && field.validity.typeMismatch) return email;
+  return '';
+}
+requestForm.addEventListener('invalid', event => {
+  const message = validationMessage(event.target);
+  if (message) event.target.setCustomValidity(message);
+}, true);
+requestForm.addEventListener('input', event => {
+  event.target.setCustomValidity('');
+});
+formLanguage.addEventListener('change', () => {
+  requestForm.querySelectorAll('.request-field :is(input, select, textarea)').forEach(field => field.setCustomValidity(''));
+  document.querySelector('#request-help').textContent = '';
+});
+
 const sendCopy = {
   ru: ['Заявка отправлена', 'Закрыть', 'Не удалось отправить заявку. Повторите попытку или напишите нам по почте.'],
   kk: ['Өтінім жіберілді', 'Жабу', 'Өтінім жіберілмеді. Қайталап көріңіз немесе бізге пошта арқылы жазыңыз.'],
@@ -108,17 +138,28 @@ document.querySelector('#language').addEventListener('change', updateEnhancement
 void prepareRequest().catch(() => {});
 
 if ('IntersectionObserver' in window) {
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const observer = new IntersectionObserver(entries => {
+  const revealGroups = [
+    '.intro-section .two-col > *',
+    '.section-head > *, .service-layout > *',
+    '.project-types > h2, .object-grid',
+    '.benefits > h2, .benefit-grid',
+    '.field-section > *, .work-process > h2',
+    '.accreditation > *, .contact-section .two-col > *'
+  ];
+  const revealObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      observer.unobserve(entry.target);
-      if (!reducedMotion.matches && !entry.target.contains(document.activeElement)) {
-        entry.target.classList.add('scroll-enter');
-      }
+      const visible = entry.intersectionRatio >= .12 ||
+        (entry.intersectionRatio > .02 && entry.target.classList.contains('is-in-view'));
+      entry.target.classList.toggle('is-in-view', visible);
     }
-  }, { rootMargin: '0px 0px -32px', threshold: 0 });
-  document.querySelectorAll('.intro-section .two-col, .section-head, .service-layout, .benefit-grid, .field-section > div, .accreditation > div, .contact-section .two-col').forEach(element => observer.observe(element));
+  }, { threshold: [.02, .12] });
+  revealGroups.forEach(selector => {
+    document.querySelectorAll(selector).forEach((element, index) => {
+      element.classList.add('scroll-reveal');
+      element.style.setProperty('--reveal-order', index % 3);
+      revealObserver.observe(element);
+    });
+  });
 }
 
 const menuToggle = document.querySelector('.menu-toggle');
@@ -162,51 +203,6 @@ projectDialog.addEventListener('close', () => {
   projectFormHome.append(requestForm);
   projectTrigger?.focus({preventScroll:true});
 });
-
-const dotSections = [...document.querySelectorAll('main > section')];
-const sectionDots = document.createElement('nav');
-sectionDots.className = 'section-dots';
-const dotLinks = dotSections.map((section, index) => {
-  section.id ||= 'section-' + (index + 1);
-  const link = document.createElement('a');
-  link.href = '#' + section.id;
-  sectionDots.append(link);
-  return link;
-});
-document.body.append(sectionDots);
-
-function labelDots() {
-  const lang = document.querySelector('#language').value;
-  sectionDots.ariaLabel = {ru:'Разделы страницы',kk:'Бет бөлімдері',en:'Page sections',zh:'页面章节'}[lang];
-  dotSections.forEach((section, index) => {
-    const label = section.querySelector('h1,h2').innerText.replace(/\s+/g, ' ').trim();
-    dotLinks[index].ariaLabel = label;
-    dotLinks[index].title = label;
-  });
-}
-let dotsQueued = false;
-function updateDots() {
-  if (dotsQueued) return;
-  dotsQueued = true;
-  requestAnimationFrame(() => {
-    dotsQueued = false;
-    const readingLine = innerHeight * .4;
-    let active = 0;
-    dotSections.forEach((section, index) => {
-      if (section.getBoundingClientRect().top <= readingLine) active = index;
-    });
-    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) active = dotSections.length - 1;
-    dotLinks.forEach((link, index) => {
-      if (index === active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  });
-}
-document.querySelector('#language').addEventListener('change', labelDots);
-addEventListener('scroll', updateDots, {passive:true});
-addEventListener('resize', updateDots);
-labelDots();
-updateDots();
 
 const certificateCard = document.querySelector('a.certificate');
 const certificateGallery = document.querySelector('#certificate-gallery');
