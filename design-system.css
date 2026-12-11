@@ -1083,17 +1083,37 @@ body > header #site-nav a {
 
 :root {
   --section-inset: clamp(40px, 4vw, 48px);
-  --subsection-gap: clamp(40px, 3.5vw, 48px);
+  --subsection-gap: clamp(32px, 4vw, 48px);
+  --section-roomy: clamp(64px, 8vw, 112px);
+  --section-standard: clamp(56px, 7.5vw, 96px);
+  --section-transition: clamp(40px, 6.25vw, 80px);
+  --section-heading-gap: clamp(24px, 3vw, 40px);
 }
 main > section:not(.hero):not(#contacts), #contacts { padding-block: var(--section-inset); }
-main > .services-section { min-height: 0; }
-.site-workflow > .work-process { padding-bottom: 0; }
+main > section#about.intro-section { padding-block: var(--section-roomy); }
+main > section#services.services-section {
+  min-height: 0;
+  padding-block: var(--section-standard);
+}
+main > section#lab-overview.lab-overview {
+  padding-block: var(--section-standard) var(--subsection-gap);
+}
+main > section#mobile-lab.site-workflow {
+  padding-block: calc(var(--section-transition) / 2) calc(var(--section-inset) / 2);
+}
+main > section#accreditation.accreditation {
+  padding-block: var(--section-transition) var(--section-roomy);
+}
+.services-section .section-head { margin-bottom: var(--section-heading-gap); }
+.lab-overview > .benefits > h2 { margin-bottom: var(--section-heading-gap); }
+.site-workflow > .work-process { padding-block: var(--subsection-gap) 0; }
+.site-workflow .work-process > h2 { margin-bottom: var(--section-heading-gap); }
 body > footer { padding-top: var(--section-inset); }
 
 .lab-overview > :is(.benefits, .project-types) { padding-block: 0; }
 .lab-overview > .project-types { margin-top: var(--subsection-gap); }
 .lab-overview > .project-types > h2 {
-  margin-bottom: var(--content-gap);
+  margin-bottom: var(--section-heading-gap);
   color: var(--blue);
   font: 500 var(--type-eyebrow)/var(--leading-secondary) var(--body-font);
   letter-spacing: .1em;
@@ -1103,7 +1123,11 @@ body > footer { padding-top: var(--section-inset); }
 @media (max-width: 760px) {
   :root {
     --section-inset: clamp(20px, 5.6vw, 24px);
-    --subsection-gap: 24px;
+    --subsection-gap: 32px;
+    --section-roomy: 56px;
+    --section-standard: 48px;
+    --section-transition: 40px;
+    --section-heading-gap: 24px;
   }
 }
 
@@ -1174,9 +1198,3 @@ body > footer { padding-top: var(--section-inset); }
 @media (max-width: 760px) {
   #contacts { padding-block: 48px; }
 }
-
-@media (min-width: 1024px) {
-  main > section#accreditation.accreditation { padding-bottom: 96px; }
-}
-
-main > section#about.intro-section { padding-block: clamp(40px, 6.5vw, 96px); }
