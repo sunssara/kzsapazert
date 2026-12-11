@@ -124,35 +124,16 @@ const serviceGuidance = {
   en: ['Specify the type of foundation or road base and the sampling location.','Identify the structure and provide details of the specimens.','Identify the road section and pavement layer, and describe the samples.','Specify the material, particle size fraction and intended use.','Provide the site address, access conditions and preferred visit dates.'],
   zh: ['请注明基础类型和取样位置。','请注明构筑物类型并提供试件信息。','请注明道路路段、路面层及样品信息。','请注明材料、粒径级配及用途。','请提供项目地址、进场条件及期望的到场日期。']
 };
-const serviceList = document.querySelector('#service-list');
-let activeService = 0;
-
 function renderServices(language) {
   const copy = serviceCopy[language];
   document.querySelector('[data-t="serviceTitle"]').textContent = copy.heading;
   document.querySelector('[data-t="serviceIntro"]').textContent = copy.intro;
-  serviceList.innerHTML = copy.items.map(([title, description], index) => {
-    const expanded = activeService === index;
-    return '<article class="service-item"><h3><button type="button" aria-expanded="' + expanded +
-      '" aria-controls="service-panel-' + index + '" data-index="' + index + '">' +
-      '<span class="service-index" aria-hidden="true">0' + (index + 1) + '</span><span>' + title +
-      '</span><span class="service-chevron" aria-hidden="true"></span></button></h3>' +
-      '<div class="service-panel" id="service-panel-' + index + '"' + (expanded ? '' : ' inert') + '><div><p>' +
-      description + ' ' + serviceGuidance[language][index] + '</p>' + '</div></div></article>';
-  }).join('');
+  document.querySelector('#service-list').innerHTML = copy.items.map(([title, description], index) =>
+    '<article class="service-item"><span class="service-index" aria-hidden="true">0' + (index + 1) +
+    '</span><div><h3>' + title + '</h3><p>' + description + ' ' + serviceGuidance[language][index] +
+    '</p></div></article>'
+  ).join('');
 }
-
-serviceList.addEventListener('click', event => {
-  const button = event.target.closest('button[data-index]');
-  if (!button) return;
-  const index = Number(button.dataset.index);
-  activeService = activeService === index ? null : index;
-  serviceList.querySelectorAll('button[data-index]').forEach(control => {
-    const expanded = Number(control.dataset.index) === activeService;
-    control.setAttribute('aria-expanded', String(expanded));
-    document.getElementById(control.getAttribute('aria-controls')).inert = !expanded;
-  });
-});
 
 function renderOverview() {
   const language = document.querySelector('#language').value;
