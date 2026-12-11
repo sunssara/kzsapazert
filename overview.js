@@ -13,7 +13,7 @@ const overview = {
     objects: ['Автомобильные дороги', 'Жилые и коммерческие здания', 'Промышленные объекты', 'Инженерные и инфраструктурные сооружения'],
     whyTitle: "Преимущества лаборатории",
     strengths: [['Аккредитованная лаборатория','Испытания в пределах области аккредитации.'],['Квалифицированные специалисты','Проводят испытания и оценивают результаты.'],['Испытательное оборудование','Подбираем оборудование под метод испытаний.'],['Выезд на объекты','Отбор проб и предусмотренные испытания на месте.'],['Работа по нормативам','Учитываем требования проекта и применимые стандарты.'],['Документируем результаты','Выдаём протоколы испытаний и согласованные документы.']],
-    processTitle: "Этапы сотрудничества",
+    processTitle: "Как мы работаем",
     process: ["Приём заявки","Определение перечня испытаний","Согласование сроков и условий","Приём образцов или выезд на объект","Проведение испытаний","Передача результатов"],
   },
   kk: {
@@ -25,7 +25,7 @@ const overview = {
     quote:'Коммерциялық ұсыныс алу', illustration:'Иллюстрациялық фото',directions:['Материалдарды сынау','Жұмыс сапасын бақылау','Нысанға шығу'],
     objectsTitle: "Сынақ жүргізілетін нысандар",objects:['Автомобиль жолдары','Тұрғын және коммерциялық ғимараттар','Өнеркәсіп нысандары','Инженерлік және инфрақұрылымдық құрылыстар'],
     whyTitle: "Зертхананың артықшылықтары",strengths:[['Аккредиттелген зертхана','Сынақтар аккредиттеу саласына сәйкес.'],['Білікті мамандар','Сынақ жүргізіп, нәтижелерді бағалайды.'],['Сынақ жабдықтары','Сынақ әдісіне сай жабдық таңдаймыз.'],['Нысанға шығу','Үлгі алу және нысанда сынау.'],['Нормативтерге сәйкестік','Жоба талаптары мен стандарттарды ескереміз.'],['Нәтижелерді рәсімдеу','Хаттамалар мен келісілген құжаттар береміз.']],
-    processTitle: "Ынтымақтастық кезеңдері",process: ["Өтінімді қабылдау","Сынақтар тізбесін анықтау","Мерзімдер мен шарттарды келісу","Үлгілерді қабылдау немесе нысанға шығу","Сынақтарды жүргізу","Нәтижелерді ұсыну"],
+    processTitle: "Қалай жұмыс істейміз",process: ["Өтінімді қабылдау","Сынақтар тізбесін анықтау","Мерзімдер мен шарттарды келісу","Үлгілерді қабылдау немесе нысанға шығу","Сынақтарды жүргізу","Нәтижелерді ұсыну"],
   },
   en: {
     headline: "Mobile construction testing laboratory",
@@ -36,7 +36,7 @@ const overview = {
     quote:'Request a quote',illustration:'Illustrative photo',directions:['Materials testing','Construction quality control','Site visits'],
     objectsTitle: "Types of sites we serve",objects:['Roads','Residential and commercial buildings','Industrial facilities','Engineering and infrastructure projects'],
     whyTitle: "Why choose our laboratory",strengths:[['Accredited laboratory','Tests within the scope of accreditation.'],['Qualified specialists','Carry out tests and assess the results.'],['Testing equipment','Selected to suit the test method.'],['Site visits','On-site sampling and applicable testing.'],['Work to standards','We follow project and applicable standards.'],['Documented results','Test reports and agreed documentation.']],
-    processTitle: "How to order testing",process: ["Inquiry receipt","Definition of test requirements","Agreement on timing and terms","Sample receipt or site visit","Testing","Delivery of results"],
+    processTitle: "How we work",process: ["Inquiry receipt","Definition of test requirements","Agreement on timing and terms","Sample receipt or site visit","Testing","Delivery of results"],
   },
   zh: {
     headline: "移动式建筑工程检测实验室",intro: "我们前往施工现场检测建筑材料，并出具正式检测报告。",
@@ -46,7 +46,7 @@ const overview = {
     quote:'获取报价',illustration:'示意照片',directions:['材料检测','施工质量控制','现场服务'],
     objectsTitle: "服务项目类型",objects:['公路','住宅及商业建筑','工业设施','工程及基础设施'],
     whyTitle: "实验室优势",strengths:[['认可实验室','在认可范围内开展检测。'],['专业技术人员','实施检测并评估结果。'],['检测设备','按检测方法选用设备。'],['现场服务','现场取样并开展适用的检测。'],['按规范工作','遵循工程要求和适用标准。'],['检测结果文件','提供检测报告及约定文件。']],
-    processTitle: "合作流程",process: ["申请受理","检测项目确认","时间与条件确认","样品接收或现场服务","检测实施","结果交付"],
+    processTitle: "我们如何开展工作",process: ["申请受理","检测项目确认","时间与条件确认","样品接收或现场服务","检测实施","结果交付"],
   },
 };
 

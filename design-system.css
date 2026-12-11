@@ -730,3 +730,37 @@ body :is(header, main, dialog) .button:focus-visible { outline: 2px solid curren
 @media (prefers-reduced-motion: reduce) {
   body :is(header, main, dialog) .button { transition: none; }
 }
+
+.accreditation + .work-process {
+  padding-top: clamp(24px, 3vw, 40px);
+  padding-bottom: calc(var(--section-space) / 2);
+}
+.work-process > h2 {
+  margin: 0 0 20px;
+  color: var(--blue);
+  font: 600 .8125rem/1.4 var(--body-font);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.work-process .process-grid { --node: 48px; --row-gap: 16px; }
+.work-process .process-marker {
+  background: white;
+  border-color: var(--edge);
+}
+.work-process .process-marker svg { width: 23px; height: 23px; }
+.work-process .process-number {
+  min-width: 0;
+  top: -3px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 0;
+  font-weight: 500;
+  font-size: .6875rem;
+}
+.work-process .process-label { margin-top: 10px; }
+@media (max-width: 700px) {
+  .work-process .process-grid { --node: 42px; --row-gap: 10px; }
+  .work-process .process-label { margin-top: 0; }
+}
+
+.project-types + .mobile-lab-section { margin-top: 0; }
