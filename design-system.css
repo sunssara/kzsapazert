@@ -731,7 +731,7 @@ body :is(header, main, dialog) .button:focus-visible { outline: 2px solid curren
   body :is(header, main, dialog) .button { transition: none; }
 }
 
-.accreditation + .work-process {
+.site-workflow > .work-process {
   padding-top: clamp(24px, 3vw, 40px);
   padding-bottom: calc(var(--section-space) / 2);
 }
@@ -763,4 +763,5 @@ body :is(header, main, dialog) .button:focus-visible { outline: 2px solid curren
   .work-process .process-label { margin-top: 0; }
 }
 
-.project-types + .mobile-lab-section { margin-top: 0; }
+
+.site-workflow > .field-section { width: min(var(--content-width), calc(100% - 2 * var(--gutter))); }
