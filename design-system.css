@@ -574,11 +574,16 @@ header::before {
   background: radial-gradient(ellipse at 50% 50%, #367aca25, transparent 65%);
 }
 .hero-particles canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
-.mobile-lab-section { background: #071f40; }
-.mobile-lab-section .field-section { background: #103663; color: white; }
-.mobile-lab-section .field-section p { color: #e0e9f6; }
-.mobile-lab-section .field-section .button { background: white; color: var(--blue); }
-.mobile-lab-section .field-section .button:hover { background: #e4efff; }
+.mobile-lab-section.field-section {
+  width: calc(100% - 2 * clamp(24px, 2.3vw, 32px));
+  margin-inline: auto;
+  padding-block: 0;
+  background: var(--blue);
+  color: white;
+}
+.mobile-lab-section.field-section p { color: #e0e9f6; }
+.mobile-lab-section.field-section .button { background: white; color: var(--blue); }
+.mobile-lab-section.field-section .button:hover { background: #e4efff; }
 @media (min-width: 1024px) {
   :root {
     --content-width: 1600px;
@@ -693,4 +698,35 @@ body > header :is(#site-nav a, .header-cta) {
 }
 @media (min-width: 961px) and (max-width: 1150px) {
   body > header #site-nav { gap: 18px; }
+}
+
+/* Shared metrics for text actions. Icon-only controls keep their own sizing. */
+:root {
+  --button-height: 48px;
+  --button-padding-inline: 18px;
+  --button-border: 1px;
+}
+body :is(header, main, dialog) .button {
+  min-height: var(--button-height);
+  padding: 10px var(--button-padding-inline);
+  border: var(--button-border) solid transparent;
+  border-radius: var(--radius-control);
+  font: 500 var(--type-button)/var(--leading-caption) var(--body-font);
+  transition-property: background-color, border-color, color, filter;
+}
+body :is(header, main, dialog) :is(.header-cta, .hero-services, .download.button) {
+  border-color: currentColor;
+}
+.accreditation .actions .download.button {
+  min-height: var(--button-height);
+  color: var(--blue);
+  background: transparent;
+  text-decoration: none;
+}
+.accreditation .actions .download.button:hover { background: var(--surface); }
+body :is(header, main, dialog) .button:hover:not(:disabled) { filter: brightness(.94); }
+body :is(header, main, dialog) .button:active:not(:disabled) { filter: brightness(.85); }
+body :is(header, main, dialog) .button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  body :is(header, main, dialog) .button { transition: none; }
 }
