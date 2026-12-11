@@ -19,7 +19,7 @@ const requestToken = requestForm.elements.namedItem('token');
 let tokenRequest;
 
 function prepareRequest() {
-  tokenRequest ??= fetch('request.php', {cache: 'no-store'})
+  tokenRequest ??= fetch('/request.php', {cache: 'no-store'})
     .then(async response => {
       if (!response.ok) throw new Error('Form token unavailable');
       const {token} = await response.json();
@@ -111,7 +111,7 @@ requestForm.addEventListener('submit', async event => {
   status.textContent = '';
   try {
     if (!requestToken.value) await prepareRequest();
-    const response = await fetch('request.php', {method: 'POST', body: new FormData(requestForm)});
+    const response = await fetch('/request.php', {method: 'POST', body: new FormData(requestForm)});
     const result = await response.json();
     if (!response.ok || !result.ok) {
       if (result.error === 'token') requestToken.value = '';
@@ -289,7 +289,7 @@ function showCertificatePage(page) {
   galleryPrevious.ariaLabel = previous;
   galleryNext.ariaLabel = next;
   galleryClose.ariaLabel = close;
-  galleryImage.src = 'certificate-page-' + galleryPage + '.webp';
+  galleryImage.src = '/certificate-page-' + galleryPage + '.webp';
   galleryImage.alt = title + ' · ' + galleryPage + ' / 2';
   certificateGallery.querySelector('output').textContent = galleryPage + ' / 2';
   galleryPrevious.disabled = galleryPage === 1;
@@ -321,40 +321,17 @@ galleryImage.addEventListener('touchend', event => {
 const nativeLanguage = document.querySelector('#language');
 const languagePicker = document.querySelector('.language-picker');
 const languageSummary = languagePicker.querySelector('summary');
-const languageCurrent = languagePicker.querySelector('.language-current');
 const languageOptions = languagePicker.querySelector('.language-options');
-const languageNames = { ru: 'Русский', kk: 'Қазақша', en: 'English', zh: '中文' };
 const languageLabels = { ru: 'Язык', kk: 'Тіл', en: 'Language', zh: '语言' };
 
-for (const option of nativeLanguage.options) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.value = option.value;
-  button.textContent = option.textContent;
-  button.setAttribute('aria-label', languageNames[option.value]);
-  button.addEventListener('click', () => {
-    if (nativeLanguage.value !== option.value) {
-      nativeLanguage.value = option.value;
-      nativeLanguage.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-    languagePicker.open = false;
-    languageSummary.focus();
-  });
-  languageOptions.append(button);
-}
-
-function updateLanguagePicker() {
-  const current = nativeLanguage.selectedOptions[0];
-  languageCurrent.textContent = current.textContent;
-  languageSummary.setAttribute('aria-label', languageLabels[current.value] + ': ' + current.textContent);
-  for (const button of languageOptions.children) {
-    button.setAttribute('aria-current', String(button.value === current.value));
-  }
-}
-nativeLanguage.addEventListener('change', updateLanguagePicker);
-updateLanguagePicker();
 nativeLanguage.hidden = true;
 languagePicker.hidden = false;
+const currentLanguage = nativeLanguage.selectedOptions[0];
+languageSummary.setAttribute('aria-label', languageLabels[currentLanguage.value] + ': ' + currentLanguage.textContent);
+for (const link of languageOptions.querySelectorAll('a')) {
+  link.hash = location.hash;
+  link.addEventListener('click', () => { link.hash = location.hash; });
+}
 
 document.addEventListener('click', event => {
   if (!languagePicker.contains(event.target)) languagePicker.open = false;

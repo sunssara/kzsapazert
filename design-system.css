@@ -449,7 +449,7 @@ header::before {
 }
 .language-picker[open] summary { border-color: var(--edge); }
 .language-picker[open] summary::after { transform: translateY(2px) rotate(225deg); }
-.language-picker :is(summary, button):focus-visible {
+.language-picker :is(summary, a):focus-visible {
   outline: 1px solid var(--blue);
   outline-offset: 2px;
 }
@@ -467,7 +467,9 @@ header::before {
   background: white;
   box-shadow: 0 8px 24px #08357618;
 }
-.language-options button {
+.language-options a {
+  display: block;
+  text-decoration: none;
   min-height: 44px;
   padding: 0 10px;
   border: 0;
@@ -479,9 +481,9 @@ header::before {
   cursor: pointer;
   transition: background-color var(--motion-ui);
 }
-.language-options button[aria-current="true"] { background: var(--surface); color: var(--blue); font-weight: 600; }
+.language-options a[aria-current="true"] { background: var(--surface); color: var(--blue); font-weight: 600; }
 @media (hover: hover) {
-  .language-picker summary:hover, .language-options button:hover { background: var(--surface); }
+  .language-picker summary:hover, .language-options a:hover { background: var(--surface); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .language-picker[open] .language-options { animation: language-open var(--motion-ui) var(--motion-ease) both; }
@@ -1100,6 +1102,9 @@ main > section#lab-overview.lab-overview {
 }
 main > section#mobile-lab.site-workflow {
   padding-block: calc(var(--section-transition) / 2) calc(var(--section-inset) / 2);
+}
+@media (min-width: 1024px) {
+  main > section#mobile-lab.site-workflow { padding-top: calc(112px - var(--subsection-gap)); }
 }
 main > section#accreditation.accreditation {
   padding-block: var(--section-transition) var(--section-roomy);

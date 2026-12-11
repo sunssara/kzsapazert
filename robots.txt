@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /request.php
 Sitemap: https://kzsapazert.kz/sitemap.xml
