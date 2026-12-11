@@ -1174,3 +1174,7 @@ body > footer { padding-top: var(--section-inset); }
 @media (max-width: 760px) {
   #contacts { padding-block: 48px; }
 }
+
+@media (min-width: 1024px) {
+  main > section#accreditation { padding-bottom: 96px; }
+}
