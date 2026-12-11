@@ -909,5 +909,12 @@ body > header #site-nav a {
   .services-section .service-quote {
     margin-top: auto;
   }
-  .services-section .service-list { margin-bottom: var(--heading-gap); }
+  .services-section .service-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--heading-gap);
+  }
+  .services-section .service-item { flex: 1 0 auto; }
+  .services-section .service-quote { align-self: stretch; width: auto; }
 }
