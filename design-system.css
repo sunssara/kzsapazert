@@ -1112,7 +1112,7 @@ main > section#mobile-lab.site-workflow {
   main > section#mobile-lab.site-workflow { padding-top: calc(112px - var(--subsection-gap)); }
 }
 main > section#accreditation.accreditation {
-  padding-block: var(--section-transition) var(--section-roomy);
+  padding-block: calc(var(--section-transition) + clamp(12px, 2vw, 24px)) var(--section-roomy);
 }
 .services-section .section-head { margin-bottom: var(--section-heading-gap); }
 .lab-overview > .benefits > h2 { margin-bottom: var(--section-heading-gap); }
