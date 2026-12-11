@@ -346,9 +346,16 @@ main .eyebrow { margin-bottom: 12px; }
 .service-image p { padding: var(--card-padding); }
 .accreditation { align-items: center; }
 .accreditation > .certificate {
-  margin-block: 0;
+  width: min(100%, 520px);
+  max-width: none;
+  justify-self: center;
+  margin: 0;
   transform: none;
-  padding: clamp(12px, 1.5vw, 18px);
+  padding: clamp(12px, 1.2vw, 16px);
+  box-shadow: 0 16px 44px #0835761f;
+}
+@media (min-width: 761px) {
+  .accreditation > .certificate { justify-self: end; }
 }
 .accreditation .certificate [data-t="certificateCaption"] {
   margin-top: 12px;
