@@ -920,6 +920,5 @@ body > header #site-nav a {
   .services-section .service-quote { align-self: stretch; width: auto; }
 }
 
-@media (min-width: 761px) {
-  .services-section .service-content > .service-list { align-self: stretch; }
-}
+.services-section .service-content > .service-list { width: 100%; }
+.services-section .service-list > .service-item:last-child { border-bottom: 0; }
