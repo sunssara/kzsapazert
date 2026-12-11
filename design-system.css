@@ -615,15 +615,26 @@ header::before {
 }
 @media (max-width: 760px) {
   .hero {
+    --button-height: 46px;
     grid-template-columns: minmax(0, 1fr);
     background: radial-gradient(ellipse at 65% 18%, #164b89, #082951 53%, #061b39 90%);
   }
   .hero-particles {
     min-height: 0;
-    height: clamp(220px, 65vw, 340px);
+    height: clamp(168px, 49vw, 232px);
     margin-inline: calc(-1 * var(--gutter));
   }
-  .hero .hero-copy { padding-block: 28px 12px; }
+  .hero .hero-copy {
+    gap: clamp(12px, 3.6vw, 18px);
+    padding-block: clamp(20px, 6vw, 36px) 4px;
+  }
+  .hero .hero-copy h1:lang(ru), .hero .hero-copy h1:lang(zh-CN), .hero .hero-copy h1 {
+    max-inline-size: 19ch;
+    font-size: clamp(1.875rem, 7.9vw, 2.625rem);
+  }
+  .hero .hero-copy .lead { line-height: 1.5; }
+  .hero .actions { gap: 8px; }
+  .hero .hero-proof { padding-top: 10px; }
 }
 
 /* The sticky header occupies the same top band as the hero. */
@@ -948,12 +959,6 @@ body > header #site-nav a {
   }
   .scroll-reveal:is(.object-grid, .benefit-grid) > article:nth-child(2n) { --reveal-order: 1; }
   .scroll-reveal:is(.object-grid, .benefit-grid) > article:nth-child(3n) { --reveal-order: 2; }
-  .work-process .process-start .process-track::before,
-  .work-process .process-start .process-marker {
-    animation-duration: 480ms;
-    animation-iteration-count: 1;
-    animation-timing-function: var(--motion-ease);
-  }
   .work-process .process-grid .process-label {
     transition: opacity var(--motion-in) var(--motion-ease);
     opacity: .72;
@@ -1038,26 +1043,44 @@ body > header #site-nav a {
   }
 }
 
+@property --workflow-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --workflow-opacity {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .work-process .process-start li:nth-child(n) .process-track::before {
-    --track-scale: scaleX(0);
-    animation: workflow-line 6s var(--motion-ease) calc(var(--step) * var(--step-duration)) infinite;
+  .work-process .process-start { animation: workflow-cycle 3.8s linear infinite; }
+  .work-process .process-start li {
+    --step-progress: calc(var(--workflow-progress) - var(--step));
+    --segment-fill: clamp(0, var(--step-progress), 1);
+    --node-highlight: clamp(0%, calc(min(var(--step-progress), 1 - var(--step-progress)) * 200%), 100%);
   }
-  .work-process .process-start li:nth-child(n) .process-marker {
-    animation: workflow-node 6s var(--motion-ease) calc(var(--step) * var(--step-duration)) infinite;
+  .work-process .process-grid li:nth-child(n) .process-track::before {
+    transform: scaleX(var(--segment-fill, 0));
+    opacity: var(--workflow-opacity);
+    animation: none;
   }
-  @keyframes workflow-line {
-    0% { transform: var(--track-scale); opacity: 0; }
-    10%, 56% { transform: none; opacity: 1; }
-    65%, 100% { transform: none; opacity: 0; }
+  .work-process .process-grid li:nth-child(n) .process-marker {
+    animation: none;
+    transition: box-shadow var(--motion-ui) var(--motion-ease);
+    background-color: color-mix(in srgb, var(--blue) var(--node-highlight, 0%), white);
+    color: color-mix(in srgb, white var(--node-highlight, 0%), var(--blue));
   }
-  @keyframes workflow-node {
-    0%, 16%, 100% { background-color: white; color: var(--blue); }
-    6%, 9% { background-color: var(--blue); color: white; }
+  @keyframes workflow-cycle {
+    0% { --workflow-progress: 0; --workflow-opacity: 1; }
+    80% { --workflow-progress: 6; --workflow-opacity: 1; animation-timing-function: ease-out; }
+    99%, 100% { --workflow-progress: 6; --workflow-opacity: 0; }
   }
 }
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-  .work-process .process-start li:nth-child(n) .process-track::before { --track-scale: scaleY(0); }
+  .work-process .process-grid li:nth-child(n) .process-track::before {
+    transform: scaleY(var(--segment-fill, 0));
+  }
 }
 
 .services-section .service-image img { object-position: center 64%; }
