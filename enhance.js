@@ -5,6 +5,13 @@ const formCopy = {
   zh: ['提交申请','您的姓名','电话','电子邮箱（选填）','服务','备注（选填）','发送申请','请选择服务', '其他'],
 };
 
+const formHints = {
+  ru: ['Имя и фамилия', '+7 (___) ___-__-__', 'name@example.com', 'Объект, необходимые испытания и сроки'],
+  kk: ['Аты және тегі', '+7 (___) ___-__-__', 'name@example.com', 'Нысан, қажетті сынақтар және мерзімдер'],
+  en: ['First and last name', '+7 (___) ___-__-__', 'name@example.com', 'Site, tests needed and timeframe'],
+  zh: ['姓名', '+7 (___) ___-__-__', 'name@example.com', '项目现场、所需检测及时间要求']
+};
+
 const requestForm = document.querySelector('#request-form');
 const requestServices = ['soil', 'concrete', 'asphalt', 'aggregates', 'onsite'];
 const requestServiceSelect = document.querySelector('#request-service');
@@ -30,6 +37,9 @@ function updateEnhancements() {
   document.querySelector('#project-dialog').setAttribute('aria-label', labels[0]);
   requestForm.querySelectorAll('.request-field label, button[type="submit"]').forEach((element, index) => {
     element.textContent = labels[index + 1];
+  });
+  requestForm.querySelectorAll('.request-field :is(input, textarea)').forEach((field, index) => {
+    field.placeholder = formHints[lang][index];
   });
   const selected = requestServiceSelect.value;
   requestServiceSelect.replaceChildren(
