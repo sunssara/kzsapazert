@@ -75,9 +75,24 @@ main .eyebrow { margin-bottom: 12px; }
 .button { min-height: 44px; padding: 12px 19px; text-align: center; font: 500 var(--type-button)/var(--leading-caption) var(--body-font); }
 .contact-details .contact-cta { font: 500 var(--type-button)/var(--leading-caption) var(--body-font); }
 .certificate, .field-section, .service-image, #request-form, #project-dialog, #request-success { border-radius: var(--radius-panel); }
-.intro-section .two-col { display: block; }
-.intro-section .two-col > div { margin-top: var(--heading-gap); }
-.intro-section .two-col p { margin-block: 0; }
+.intro-section .two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+}
+.intro-section .two-col h2 { text-wrap: balance; }
+.intro-section .two-col .large {
+  max-width: 58ch;
+  margin-block: 0;
+  font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem);
+  line-height: 1.55;
+}
+@media (max-width: 760px) {
+  .intro-section .two-col {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--heading-gap);
+  }
+}
 .services-section .section-head { margin-block: 0 var(--description-content-gap); }
 .services-section .section-head > p { margin-block: var(--heading-gap) 0; }
 .accreditation h2 { margin-bottom: var(--heading-gap); }
@@ -585,12 +600,11 @@ header::before {
     background: radial-gradient(ellipse at 65% 18%, #164b89, #082951 53%, #061b39 90%);
   }
   .hero-particles {
-    grid-row: 1;
     min-height: 0;
     height: clamp(220px, 65vw, 340px);
     margin-inline: calc(-1 * var(--gutter));
   }
-  .hero .hero-copy { padding-block: 8px 36px; }
+  .hero .hero-copy { padding-block: 28px 12px; }
 }
 
 /* The sticky header occupies the same top band as the hero. */
@@ -667,4 +681,16 @@ body > header.is-scrolled .header-cta:hover {
 }
 @media (prefers-reduced-motion: reduce) {
   body > header::before, body > header .header-cta { transition: none; }
+}
+
+body > header :is(#site-nav a, .header-cta) {
+  text-transform: uppercase;
+  letter-spacing: .045em;
+}
+@media (min-width: 961px) {
+  body > header #site-nav { gap: clamp(18px, 2.6vw, 48px); }
+  body > header :is(#site-nav a, .header-cta) { font-size: .875rem; }
+}
+@media (min-width: 961px) and (max-width: 1150px) {
+  body > header #site-nav { gap: 18px; }
 }
