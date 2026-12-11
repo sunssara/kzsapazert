@@ -1032,14 +1032,25 @@ body > header #site-nav a {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .work-process .process-start li:nth-child(n) .process-track::before { animation-name: workflow-line-x; }
-  .work-process .process-start li:nth-child(n) .process-marker { animation-name: workflow-node; }
-  @keyframes workflow-line-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes workflow-line-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-  @keyframes workflow-node { 50% { background-color: var(--blue); color: white; } }
+  .work-process .process-start li:nth-child(n) .process-track::before {
+    --track-scale: scaleX(0);
+    animation: workflow-line 6s var(--motion-ease) calc(var(--step) * var(--step-duration)) infinite;
+  }
+  .work-process .process-start li:nth-child(n) .process-marker {
+    animation: workflow-node 6s var(--motion-ease) calc(var(--step) * var(--step-duration)) infinite;
+  }
+  @keyframes workflow-line {
+    0% { transform: var(--track-scale); opacity: 0; }
+    10%, 56% { transform: none; opacity: 1; }
+    65%, 100% { transform: none; opacity: 0; }
+  }
+  @keyframes workflow-node {
+    0%, 16%, 100% { background-color: white; color: var(--blue); }
+    6%, 9% { background-color: var(--blue); color: white; }
+  }
 }
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-  .work-process .process-start li:nth-child(n) .process-track::before { animation-name: workflow-line-y; }
+  .work-process .process-start li:nth-child(n) .process-track::before { --track-scale: scaleY(0); }
 }
 
 .services-section .service-image img { object-position: center 64%; }
