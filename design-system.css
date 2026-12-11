@@ -1106,3 +1106,58 @@ body > footer { padding-top: var(--section-inset); }
     --subsection-gap: 24px;
   }
 }
+
+.section-dots { display: none; }
+@media (min-width: 1024px) {
+  body > .section-dots {
+    --dot-color: #667e9d;
+    --dot-active: var(--blue);
+    --dot-ring: #08357626;
+    position: fixed;
+    z-index: 8;
+    top: 50%;
+    right: 8px;
+    translate: 0 -50%;
+    display: grid;
+    gap: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  body > .section-dots.on-dark {
+    --dot-color: #a1b4d2;
+    --dot-active: #fff;
+    --dot-ring: #ffffff38;
+  }
+  body > .section-dots a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+  }
+  body > .section-dots a::before { background: var(--dot-color); }
+  body > .section-dots a:is(:hover, :focus-visible, [aria-current="location"])::before {
+    background: var(--dot-active);
+    box-shadow: 0 0 0 4px var(--dot-ring);
+  }
+  body > .section-dots a:focus-visible { outline: 1px solid var(--dot-active); border-radius: 50%; }
+  body > .section-dots a::after {
+    content: attr(data-label);
+    position: absolute;
+    right: calc(100% + 4px);
+    white-space: nowrap;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #092548;
+    color: white;
+    font: 500 var(--type-eyebrow)/var(--leading-secondary) var(--body-font);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  body > .section-dots a:is(:hover, :focus-visible)::after { opacity: 1; visibility: visible; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .section-dots a::before, .section-dots a::after { transition: background-color var(--motion-ui), opacity var(--motion-ui), box-shadow var(--motion-ui); }
+}

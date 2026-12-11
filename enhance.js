@@ -204,6 +204,55 @@ projectDialog.addEventListener('close', () => {
   projectTrigger?.focus({preventScroll:true});
 });
 
+const dotViewport = matchMedia('(min-width: 1024px)');
+const dotSections = [...document.querySelectorAll('main > section')];
+const dotNavigation = document.createElement('nav');
+dotNavigation.className = 'section-dots';
+const dotLinks = dotSections.map(section => {
+  const link = document.createElement('a');
+  link.href = '#' + section.id;
+  dotNavigation.append(link);
+  return link;
+});
+document.body.append(dotNavigation);
+
+function updateDotLabels() {
+  const language = document.querySelector('#language').value;
+  dotNavigation.ariaLabel = {ru: 'Разделы страницы', kk: 'Бет бөлімдері', en: 'Page sections', zh: '页面章节'}[language];
+  dotSections.forEach((section, index) => {
+    const heading = section.querySelector('h1, h2').textContent.trim();
+    dotLinks[index].ariaLabel = heading;
+    dotLinks[index].dataset.label = heading;
+  });
+}
+let dotFrame = 0;
+let activeDot = -1;
+function updateActiveDot() {
+  if (dotFrame || !dotViewport.matches) return;
+  dotFrame = requestAnimationFrame(() => {
+    dotFrame = 0;
+    const readingLine = innerHeight / 2;
+    let index = 0;
+    dotSections.forEach((section, sectionIndex) => {
+      if (section.getBoundingClientRect().top <= readingLine) index = sectionIndex;
+    });
+    if (index !== activeDot) {
+      dotLinks[activeDot]?.removeAttribute('aria-current');
+      dotLinks[index].setAttribute('aria-current', 'location');
+      activeDot = index;
+    }
+    dotNavigation.classList.toggle('on-dark',
+      dotSections[index].matches('.hero, .contact-section') &&
+      dotSections[index].getBoundingClientRect().bottom > readingLine);
+  });
+}
+document.querySelector('#language').addEventListener('change', updateDotLabels);
+addEventListener('scroll', updateActiveDot, {passive: true});
+addEventListener('resize', updateActiveDot);
+dotViewport.addEventListener('change', updateActiveDot);
+updateDotLabels();
+updateActiveDot();
+
 const certificateCard = document.querySelector('a.certificate');
 const certificateGallery = document.querySelector('#certificate-gallery');
 const galleryImage = certificateGallery.querySelector('img');
