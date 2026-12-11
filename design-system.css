@@ -1080,19 +1080,3 @@ body > header #site-nav a {
   }
   .contact-section #request-form button[type="submit"] { margin-top: auto; }
 }
-
-:root { --section-inset: clamp(40px, 4vw, 48px); }
-main > section:not(.hero):not(#contacts), #contacts {
-  padding-block: var(--section-inset);
-}
-main > .services-section { min-height: 0; }
-.site-workflow > .work-process { padding-bottom: 0; }
-body > footer { padding-top: var(--section-inset); }
-
-.contact-details .contact-group a[href^="tel:"] {
-  font: 500 clamp(2rem, 2.6vw, 2.25rem)/1.12 var(--heading-font);
-}
-.contact-details .contact-group:has(a[href^="tel:"]) { gap: 8px; }
-@media (max-width: 760px) {
-  :root { --section-inset: clamp(20px, 5.6vw, 24px); }
-}
