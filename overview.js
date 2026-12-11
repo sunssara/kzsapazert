@@ -118,13 +118,6 @@ const serviceCopy = {
 };
 
 
-const servicePhotos = [
-  {src: 'soil.jpg'},
-  {src: 'service-concrete.jpg', credit: 'Xb-70 / Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Concrete_Compression_Testing.jpg'},
-  {src: 'roads-stock.jpg'},
-  {src: 'service-aggregates.jpg', credit: 'Paul The Writer / Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Crushed_Granite_Texture.jpg'},
-  {src: 'testing.jpg'}
-];
 const serviceGuidance = {
   ru: ['Укажите вид основания и место отбора проб.','Укажите конструкцию и сведения об образцах.','Укажите участок дороги, слой покрытия и сведения о пробах.','Укажите материал, фракцию и назначение.','Укажите адрес объекта, условия доступа и желаемые сроки выезда.'],
   kk: ['Негіздің түрін және сынама алынған жерді көрсетіңіз.','Конструкцияны және үлгілер туралы мәліметті көрсетіңіз.','Жол учаскесін, жабын қабатын және сынамалар туралы мәліметті көрсетіңіз.','Материалды, фракциясын және қолданылу мақсатын көрсетіңіз.','Нысан мекенжайын, кіру шарттарын және бару мерзімін көрсетіңіз.'],
@@ -132,32 +125,21 @@ const serviceGuidance = {
   zh: ['请注明基础类型和取样位置。','请注明构筑物类型并提供试件信息。','请注明道路路段、路面层及样品信息。','请注明材料、粒径级配及用途。','请提供项目地址、进场条件及期望的到场日期。']
 };
 const serviceList = document.querySelector('#service-list');
-const serviceImage = document.querySelector('.services-section .service-image img');
-let activeService = null;
-
-function syncServicePhoto(language) {
-  const index = activeService ?? 0;
-  const photo = servicePhotos[index];
-  if (serviceImage.getAttribute('src') !== photo.src) serviceImage.src = photo.src;
-  serviceImage.alt = index === 0 ? content[language].soilAlt : serviceCopy[language].items[index][0];
-}
+let activeService = 0;
 
 function renderServices(language) {
   const copy = serviceCopy[language];
   document.querySelector('[data-t="serviceTitle"]').textContent = copy.heading;
   document.querySelector('[data-t="serviceIntro"]').textContent = copy.intro;
   serviceList.innerHTML = copy.items.map(([title, description], index) => {
-    const photo = servicePhotos[index];
-    const credit = photo.credit ? '<a class="service-credit" href="' + photo.url + '">' + photo.credit + '</a>' : '';
     const expanded = activeService === index;
     return '<article class="service-item"><h3><button type="button" aria-expanded="' + expanded +
       '" aria-controls="service-panel-' + index + '" data-index="' + index + '">' +
       '<span class="service-index" aria-hidden="true">0' + (index + 1) + '</span><span>' + title +
       '</span><span class="service-chevron" aria-hidden="true"></span></button></h3>' +
       '<div class="service-panel" id="service-panel-' + index + '"' + (expanded ? '' : ' inert') + '><div><p>' +
-      description + ' ' + serviceGuidance[language][index] + '</p>' + credit + '</div></div></article>';
+      description + ' ' + serviceGuidance[language][index] + '</p>' + '</div></div></article>';
   }).join('');
-  syncServicePhoto(language);
 }
 
 serviceList.addEventListener('click', event => {
@@ -170,7 +152,6 @@ serviceList.addEventListener('click', event => {
     control.setAttribute('aria-expanded', String(expanded));
     document.getElementById(control.getAttribute('aria-controls')).inert = !expanded;
   });
-  syncServicePhoto(document.querySelector('#language').value);
 });
 
 function renderOverview() {

@@ -813,9 +813,9 @@ body > header #site-nav a {
 .services-section .section-head > p { margin: 0; }
 .services-section .service-layout { align-items: start; }
 .services-section .service-image {
-  position: sticky;
-  top: calc(var(--header-height) + var(--heading-gap));
-  height: clamp(320px, 36vw, 480px);
+  position: relative;
+  height: auto;
+  aspect-ratio: 3 / 4;
 }
 .services-section .service-image img { object-fit: cover; }
 .services-section .service-item { padding: 0; }
@@ -826,18 +826,18 @@ body > header #site-nav a {
   grid-template-columns: 2ch minmax(0, 1fr) 12px;
   align-items: center;
   gap: var(--heading-gap);
-  min-height: 58px;
+  min-height: 56px;
   padding: 12px 0;
   background: transparent;
   border: 0;
   color: inherit;
   text-align: left;
-  font: inherit;
+  font: 600 var(--type-caption)/var(--leading-caption) var(--body-font);
   cursor: pointer;
 }
 .service-item h3 button:is(:hover, [aria-expanded="true"]) { color: var(--blue); }
 .service-item h3 button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
-.service-index, .service-credit { font: 400 var(--type-secondary)/var(--leading-secondary) var(--body-font); color: var(--blue); }
+.service-index { font: 400 var(--type-secondary)/var(--leading-secondary) var(--body-font); color: var(--blue); }
 .service-chevron {
   justify-self: center;
   width: 7px;
@@ -856,9 +856,9 @@ body > header #site-nav a {
 }
 .service-panel[inert] { grid-template-rows: 0fr; opacity: 0; }
 .service-panel > div { overflow: hidden; min-height: 0; }
-.service-panel p { margin: 0; padding-bottom: var(--heading-gap); }
-.service-credit { display: inline-block; margin-bottom: var(--heading-gap); }
-.services-section .service-quote { width: 100%; margin-inline: 0; }
+.service-panel p { margin: 0; padding: 0 24px var(--heading-gap) calc(2ch + var(--heading-gap)); font: 400 var(--type-body)/var(--leading-body) var(--body-font); }
+
+.services-section .service-quote { width: 100%; max-inline-size: none; margin-inline: 0; }
 
 .contact-section .two-col { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
 .contact-section h2 + p { max-width: 65ch; }
@@ -878,7 +878,7 @@ body > header #site-nav a {
 }
 #request-form .request-field :is(input, textarea)::placeholder { color: #b9cfea; opacity: 1; }
 @media (max-width: 760px) {
-  .services-section .service-image { position: relative; top: auto; height: clamp(180px, 56vw, 300px); }
+  .services-section .service-image { height: clamp(240px, 75vw, 360px); aspect-ratio: auto; }
   .contact-section .two-col { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
