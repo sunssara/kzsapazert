@@ -922,3 +922,5 @@ body > header #site-nav a {
 
 .services-section .service-content > .service-list { width: 100%; }
 .services-section .service-list > .service-item:last-child { border-bottom: 0; }
+
+.contact-section .contact-quote-text { margin: var(--space-unit) 0 0; }
