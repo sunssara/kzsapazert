@@ -1,6 +1,6 @@
 :root {
-  --body-font: Inter, "Noto Sans SC", Arial, sans-serif;
-  --heading-font: Oswald, "Noto Sans SC", Inter, sans-serif;
+  --body-font: Inter, sans-serif;
+  --heading-font: Oswald, Inter, sans-serif;
   --ink: #102033;
   --surface: #f2f4f7;
   --edge: #ced9e5;
@@ -47,7 +47,7 @@ main h2, main .benefits > h2 {
 main h3, .service-item h3, .benefits .benefit-grid article h3,
 .project-types .object-grid h3, .benefits .benefit-copy h3,
 #project-dialog h3, #request-success h3, #request-form h3, .gallery-head h3 {
-  font: 600 var(--type-card)/var(--leading-card) var(--body-font);
+  font: 500 var(--type-card)/var(--leading-card) var(--heading-font);
   letter-spacing: normal;
 }
 main p, main .large, .benefit-grid article p, .service-item p, .hero .lead {
@@ -69,7 +69,7 @@ main .eyebrow, main .photo-label > span {
 main .eyebrow { margin-bottom: 12px; }
 #site-nav a { font-weight: 500; }
 .contact-details > a:not(.button) { font-family: var(--body-font); }
-.contact-details > a[href^="tel:"] { font-family: var(--heading-font); }
+
 .project-types .object-index { font-family: var(--body-font); }
 .button, select, .menu-toggle, #request-form input, #request-form textarea, .project-close { border-radius: var(--radius-control); }
 .button { min-height: 44px; padding: 12px 19px; text-align: center; font: 500 var(--type-button)/var(--leading-caption) var(--body-font); }
@@ -84,8 +84,7 @@ main .eyebrow { margin-bottom: 12px; }
 .intro-section .two-col .large {
   max-width: 58ch;
   margin-block: 0;
-  font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem);
-  line-height: 1.55;
+  font: 400 var(--type-lead)/var(--leading-body) var(--body-font);
 }
 @media (max-width: 760px) {
   .intro-section .two-col {
@@ -188,7 +187,7 @@ main .eyebrow { margin-bottom: 12px; }
   max-width: 24ch;
   margin: 12px auto 0;
   color: var(--ink);
-  font: 500 1rem/var(--leading-caption) var(--body-font);
+  font: 500 var(--type-caption)/var(--leading-caption) var(--body-font);
   text-align: center;
   text-wrap: balance;
 }
@@ -598,7 +597,7 @@ header::before {
     --type-section: clamp(2.75rem, 3.55vw, 4rem);
     --section-space: clamp(96px, 8vw, 136px);
   }
-  .hero .lead { max-width: 57ch; font-size: 1.125rem; }
+  .hero .lead { max-width: 57ch; }
   .services-section, .contact-section {
     min-height: calc(100svh - var(--header-height));
     display: grid;
@@ -701,7 +700,7 @@ body > header :is(#site-nav a, .header-cta) {
 }
 @media (min-width: 961px) {
   body > header #site-nav { gap: clamp(18px, 2.6vw, 48px); }
-  body > header :is(#site-nav a, .header-cta) { font-size: .875rem; }
+
 }
 @media (min-width: 961px) and (max-width: 1150px) {
   body > header #site-nav { gap: 18px; }
@@ -745,7 +744,7 @@ body :is(header, main, dialog) .button:focus-visible { outline: 2px solid curren
 .work-process > h2 {
   margin: 0 0 20px;
   color: var(--blue);
-  font: 600 .8125rem/1.4 var(--body-font);
+  font: 600 var(--type-eyebrow)/var(--leading-secondary) var(--body-font);
   letter-spacing: .1em;
   text-transform: uppercase;
 }
@@ -772,3 +771,35 @@ body :is(header, main, dialog) .button:focus-visible { outline: 2px solid curren
 
 
 .site-workflow > .field-section { width: min(var(--content-width), calc(100% - 2 * var(--gutter))); }
+
+/* Type scale shared across the landing page and its dialogs. */
+:root {
+  --type-lead: 1.125rem;
+  --type-contact: 1.375rem;
+  --type-navigation: .9375rem;
+  --type-input: 1rem;
+}
+.hero .hero-copy h1:lang(ru), .hero .hero-copy h1:lang(zh-CN), .hero .hero-copy h1 {
+  line-height: var(--leading-hero);
+  overflow-wrap: normal;
+}
+.hero .hero-copy .lead { font-size: var(--type-lead); }
+body > header #site-nav a {
+  font: 500 var(--type-navigation)/var(--leading-caption) var(--body-font);
+}
+.contact-details > a[href^="tel:"] {
+  font: 500 var(--type-contact)/var(--leading-caption) var(--body-font);
+}
+.contact-details > a.email { font: 500 var(--type-body)/var(--leading-caption) var(--body-font); }
+#request-form .request-field :is(input, select, textarea) {
+  font: 400 var(--type-input)/var(--leading-secondary) var(--body-font);
+}
+@media (min-width: 1024px) { :root { --type-lead: 1.25rem; --type-contact: 1.625rem; } }
+@media (max-width: 760px) {
+  :root {
+    --type-lead: 1.0625rem;
+    --type-contact: 1.25rem;
+    --type-card: clamp(1.125rem, 4vw, 1.25rem);
+    --type-caption: .9375rem;
+  }
+}
