@@ -1176,7 +1176,7 @@ body > footer { padding-top: var(--section-inset); }
 }
 
 @media (min-width: 1024px) {
-  main > section#accreditation { padding-bottom: 96px; }
+  main > section#accreditation.accreditation { padding-bottom: 96px; }
 }
 
-main > section#about { padding-block: clamp(40px, 6.5vw, 96px); }
+main > section#about.intro-section { padding-block: clamp(40px, 6.5vw, 96px); }
