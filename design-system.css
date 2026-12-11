@@ -1097,7 +1097,7 @@ body > header #site-nav a {
   --section-heading-gap: clamp(24px, 3vw, 40px);
 }
 main > section:not(.hero):not(#contacts), #contacts { padding-block: var(--section-inset); }
-main > section#about.intro-section { padding-block: var(--section-roomy); }
+main > section#about.intro-section { padding-block: calc(var(--section-roomy) + 8px); }
 main > section#services.services-section {
   min-height: 0;
   padding-block: var(--section-standard);
