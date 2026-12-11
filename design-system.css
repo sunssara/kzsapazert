@@ -1041,3 +1041,31 @@ body > header #site-nav a {
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
   .work-process .process-start li:nth-child(n) .process-track::before { animation-name: workflow-line-y; }
 }
+
+.services-section .service-image img { object-position: center 64%; }
+.contact-section .contact-details {
+  margin-top: clamp(28px, 3vw, 40px);
+  gap: 16px;
+}
+.contact-section .contact-details .contact-cta { margin: 6px 0 0; }
+.contact-section .contact-details .contact-address { margin: 0; }
+@media (min-width: 1024px) {
+  .contact-section .two-col > :first-child {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+  .contact-section .contact-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .contact-section .contact-form-column { align-self: stretch; }
+  .contact-section #request-form {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .contact-section #request-form button[type="submit"] { margin-top: auto; }
+}
