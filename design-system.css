@@ -1195,6 +1195,14 @@ body > footer { padding-top: var(--section-inset); }
   max-width: none;
 }
 #contacts .two-col { gap: var(--grid-gap); }
+@media (min-width: 1024px) {
+  #contacts {
+    min-height: 90vh;
+    min-height: 90svh;
+    display: grid;
+    align-items: center;
+  }
+}
 @media (max-width: 760px) {
   #contacts { padding-block: 48px; }
 }
